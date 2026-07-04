@@ -21,7 +21,8 @@ site/
   404.html                (self-contained)
   ds/                     ← SHARED, cached across every page
     support.js   (DC runtime)
-    bundle.js    (component bundle — copy of _ds_bundle.js, renamed: no leading underscore)
+    _bundle.js   (component bundle — copy of _ds_bundle.js, marker stripped; the underscore
+                  name keeps the design-system compiler from re-ingesting it — see step 1)
     styles.css   (+ tokens/ + patterns/ — the one stylesheet, @imports the rest)
   favicon.svg  og-image.png  assets/
 ```
@@ -31,9 +32,12 @@ use clean paths (`/about/`, `/bench/`, `/#sectors`).
 
 **Shared assets are referenced *relatively*** (`ds/…` from the homepage, `../ds/…` from a
 `<slug>/` page) — not root-absolute `/ds/…`. Relative survives any mount point and works in
-preview; root-absolute would 404 under the preview's `…/serve/site/` prefix. **Never** name
-the shared folder or any served file with a leading `_` — GitHub Pages/Jekyll silently drops
-underscore-prefixed paths (that's why it's `ds/` + `bundle.js`, not `_ds/` + `_ds_bundle.js`).
+preview; root-absolute would 404 under the preview's `…/serve/site/` prefix. The bundle is
+named **`_bundle.js`** and a **`.nojekyll`** file sits at the site root: the underscore name
+is what stops the design-system compiler from re-ingesting the bundle (see step 1), and
+`.nojekyll` stops GitHub Pages/Jekyll from dropping underscore-prefixed paths. Shared asset
+URLs carry a `?v=YYYYMMDD` cache-buster — bump it whenever `ds/` contents change, or browsers
+keep serving the previous deploy's runtime against the new pages.
 
 Each page carries its own `<title>`, description, canonical, Open Graph + Twitter card,
 theme-color and favicon in static `<head>` (crawler/OG facing — no JS needed). Fonts load from
@@ -54,17 +58,22 @@ placeholders.
 ## How it's built (to regenerate)
 These are **generated artifacts — never hand-edit them.** Rebuild from the templates:
 1. Copy the shared design system into `site/ds/`: `support.js`, `styles.css`, `tokens/`,
-   `patterns/`, and `_ds_bundle.js` → **renamed `bundle.js`**.
-   - **CRITICAL:** when copying `_ds_bundle.js`, **strip its leading
-     `/* @ds-bundle: … */` marker comment.** That marker is what the design-system compiler
-     uses to recognize a bundle — leave it in a `.js` sitting inside the scanned project and the
-     next compile will **recursively re-ingest `site/ds/bundle.js` into `_ds_bundle.js`**,
-     doubling the bundle every turn. Markerless, it's just an inert asset (like `support.js`)
-     the compiler ignores. (Underscore-prefixed names like `_ds_bundle.js` are *also* ignored,
-     but GitHub Pages/Jekyll drops underscore paths — hence the markerless `bundle.js`.)
-2. For each template, in the page markup: swap `./support.js` → relative `ds/support.js`
-   (`../ds/…` for `<slug>/` pages), and replace the helmet's `./ds-base.js` line with a static
-   `<link rel="stylesheet" href="…ds/styles.css">` + `<script src="…ds/bundle.js">`.
+   `patterns/`, and `_ds_bundle.js` → **renamed `_bundle.js`** (keep a leading underscore).
+   - **CRITICAL — the compiler ingests any non-underscore `.js` in the project as a source
+     file.** A deployed copy named `bundle.js` (even markerless) gets swallowed into the next
+     `_ds_bundle.js` compile, nesting a stale copy of every component inside the fresh one —
+     the stale definitions can shadow the fresh ones at runtime (this once shipped a broken
+     `Marquee`). Underscore-prefixed names are ignored by the compiler, and the site's
+     `.nojekyll` makes them servable on GitHub Pages.
+   - Still **strip the leading `/* @ds-bundle: … */` marker comment** when copying —
+     markerless + underscored, the copy is fully inert.
+   - If a previous compile already ingested a bundle copy, excise the `// site/ds/bundle.js`
+     block from the output when copying, and confirm `function Marquee` appears exactly once
+     in `_bundle.js`.
+2. For each template, in the page markup: swap `./support.js` → relative
+   `ds/support.js?v=YYYYMMDD` (`../ds/…` for `<slug>/` pages), and replace the helmet's
+   `./ds-base.js` line with a static `<link rel="stylesheet" href="…ds/styles.css?v=YYYYMMDD">`
+   + `<script src="…ds/_bundle.js?v=YYYYMMDD">`.
 3. Strip the `<template id="__bundler_thumbnail">` and any `data-placeholder` element.
 4. Rewrite cross-page links (`../<slug>/<File>.dc.html` → clean `/<slug>/`, home → `/`,
    flat `automotive.html` → `/automotive/`).
