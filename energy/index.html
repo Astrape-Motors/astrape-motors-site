@@ -37,14 +37,7 @@
 <div style="width:100%;overflow-x:hidden;background:#0A0907;color:#E7EAF0;font-family:'IBM Plex Sans',system-ui,sans-serif;">
 
   <!-- NAV -->
-  <nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px 8vw;background:rgba(10,9,7,0.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);">
-    <a href="/" style="display:inline-flex;text-decoration:none;" aria-label="Astrapē Motors — home"><x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.Wordmark" size="15" hint-size="200px,30px"></x-import></a>
-    <div style="display:flex;align-items:center;gap:32px;font-size:14px;color:#9AA3AF;">
-      <a href="/#sectors" style="color:inherit;text-decoration:none;white-space:nowrap;">← All sectors</a>
-      <a href="/engagements/" style="display:inline-flex;align-items:center;gap:8px;color:#E7EAF0;text-decoration:none;white-space:nowrap;font-weight:500;"><span style="width:6px;height:6px;border-radius:50%;background:#5BE0FF;display:inline-block;box-shadow:0 0 9px #5BE0FF;"></span>Engagements</a>
-      <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.Button" size="sm" href="#contact" hint-size="100px,40px">Contact</x-import>
-    </div>
-  </nav>
+  <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.SiteNav" links="{{ navLinks }}" home-href="/" hint-size="100%,84px"></x-import>
 
   <!-- HERO -->
   <section style="position:relative;overflow:hidden;padding:96px 8vw 72px;">
@@ -52,7 +45,7 @@
     <div style="position:relative;max-width:1180px;margin:0 auto;">
       <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.28em;color:#7d8590;margin-bottom:20px;">SECTOR · <span id="indLabel">GRID EDGE</span></div>
       <h1 id="indName" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,8vw,84px);line-height:0.98;letter-spacing:-0.03em;margin:0 0 20px;">Energy &amp; Power</h1>
-      <p id="indLede" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(20px,3vw,28px);line-height:1.2;letter-spacing:-0.01em;color:#C4CAD4;margin:0 0 26px;max-width:760px;">Power electronics for the field.</p>
+      <p id="indLede" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(20px,3vw,28px);line-height:1.2;letter-spacing:-0.01em;color:#C4CAD4;margin:0 0 26px;max-width:760px;">Power that stays up.</p>
       <p id="indIntro" style="font-size:18px;line-height:1.62;color:#A7AEB8;margin:0 0 34px;max-width:680px;">Stationary storage, microgrids and charging infrastructure — power electronics and controls built for the field, not the lab bench.</p>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:34px;">
         <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.Button" href="#contact" hint-size="170px,52px">Start a project</x-import>
@@ -100,62 +93,39 @@
   </section>
 
   <!-- CYBERNETICS EPIGRAPH -->
-  <section style="position:relative;overflow:hidden;padding:88px 8vw;border-top:1px solid rgba(255,255,255,.07);">
-    <div style="position:absolute;inset:-30% 0;background:radial-gradient(ellipse 46% 60% at 50% 50%,color-mix(in srgb,#9B8CFF 8%,transparent),transparent 66%);pointer-events:none;" class="am-glow"></div>
-    <div style="position:relative;max-width:900px;margin:0 auto;text-align:center;">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.3em;color:#7d8590;margin-bottom:22px;">ON CONTROL &amp; COMMUNICATION</div>
-      <div style="width:40px;height:2px;background:linear-gradient(95deg,#5BE0FF,#9B8CFF);margin:0 auto 30px;"></div>
-      <blockquote style="margin:0;">
-        <p style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(23px,3.2vw,34px);line-height:1.24;letter-spacing:-0.02em;color:#E7EAF0;margin:0 auto 22px;max-width:820px;">Information is information, <span style="color:#5BE0FF;">not matter or energy</span>.</p>
-        <cite style="font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:12.5px;letter-spacing:.18em;color:#9AA3AF;">&mdash; NORBERT WIENER &middot; 1948</cite>
-      </blockquote>
-    </div>
-  </section>
+  <div style="border-top:1px solid rgba(255,255,255,.07);">
+    <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.Epigraph" cite="— NORBERT WIENER · 1948" hint-size="100%,320px">Information is information, <span style="color:#5BE0FF;">not matter or energy</span>.</x-import>
+  </div>
 
   <!-- CONTACT -->
-  <section id="contact" style="position:relative;overflow:hidden;padding:110px 8vw;text-align:center;border-top:1px solid rgba(255,255,255,.07);">
-    <div style="position:absolute;inset:-15% 0;background:radial-gradient(ellipse 60% 62% at 50% 58%,color-mix(in srgb,#5BE0FF 11%,transparent),transparent 62%);pointer-events:none;"></div>
-    <div style="position:relative;max-width:760px;margin:0 auto;">
-      <div style="display:flex;justify-content:center;margin-bottom:28px;">
-        <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.Bolt" size="30" glow-amount="28px" hint-size="20px,30px"></x-import>
-      </div>
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,6vw,52px);line-height:1.0;letter-spacing:-0.03em;margin:0 0 20px;">Let's build something that moves.</h2>
-      <p style="font-size:18px;line-height:1.6;color:#A7AEB8;margin:0 0 36px;">Tell us about the platform and the behavior you need — sensor to actuator. We'll tell you straight whether we can help.</p>
-      <div style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;">
-        <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.Button" size="lg" href="mailto:projects@astrapemotors.com" hint-size="170px,52px">Start a project</x-import>
-        <a href="mailto:hello@astrapemotors.com" style="font-family:'IBM Plex Mono',monospace;color:#E7EAF0;font-size:15px;padding:16px 8px;text-decoration:none;">hello@astrapemotors.com</a>
-      </div>
-    </div>
-  </section>
+  <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.ContactCTA" id="contact" size="md" heading="Let's build something that moves." body="Tell us about the platform and the behavior you need — sensor to actuator. We'll tell you straight whether we can help." style="border-top:1px solid rgba(255,255,255,.07);" hint-size="100%,420px"></x-import>
 
   <!-- FOOTER -->
-  <footer style="padding:54px 8vw;border-top:1px solid rgba(255,255,255,.08);background:#080705;">
-    <div style="max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;">
-      <div>
-        <a href="/" style="display:inline-flex;text-decoration:none;" aria-label="Astrapē Motors — home"><x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.Wordmark" size="14" glow="false" hint-size="190px,26px"></x-import></a>
-        <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5d6470;line-height:1.7;margin:14px 0 0;">Systems engineering · making things move<br>Electric motors &amp; software · land, sea &amp; lab</p>
-      </div>
-      <div style="display:flex;gap:56px;flex-wrap:wrap;font-size:14px;">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5d6470;letter-spacing:.16em;margin-bottom:4px;">EXPLORE</span>
-          <a href="/#sectors" style="color:#9AA3AF;text-decoration:none;">Sectors</a>
-          <a href="/capabilities/" style="color:#9AA3AF;text-decoration:none;">Capabilities</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5d6470;letter-spacing:.16em;margin-bottom:4px;">CONTACT</span>
-          <a href="mailto:hello@astrapemotors.com" style="color:#9AA3AF;text-decoration:none;">hello@astrapemotors.com</a>
-          <a href="#contact" style="color:#9AA3AF;text-decoration:none;">Start a project</a>
-        </div>
-      </div>
-    </div>
-    <div style="max-width:1180px;margin:40px auto 0;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#454b54;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <span>© 2026 ASTRAPĒ MOTORS</span>
-      <span>Athens, Ohio</span>
-      <span>astrapemotors.com</span>
-    </div>
-  </footer>
+  <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.SiteFooter" columns="{{ footerColumns }}" home-href="/" hint-size="100%,240px"></x-import>
 
 </div>
 </x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navLinks: [
+        { label: "← All sectors", href: "/#sectors", nowrap: true },
+        { label: "Engagements", href: "/engagements/", dot: true },
+      ],
+      footerColumns: [
+        { head: "EXPLORE", links: [
+          { label: "Sectors", href: "/#sectors" },
+          { label: "Capabilities", href: "/capabilities/" },
+        ] },
+        { head: "CONTACT", links: [
+          { label: "hello@astrapemotors.com", href: "mailto:hello@astrapemotors.com" },
+          { label: "Start a project", href: "#contact" },
+        ] },
+      ],
+    };
+  }
+}
+</script>
 </body>
 </html>

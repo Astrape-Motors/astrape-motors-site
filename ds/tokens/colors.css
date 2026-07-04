@@ -87,4 +87,21 @@
   --accent-2: var(--brand-violet);
   --cta-bg: var(--brand-blue);
   --cta-text: var(--ink-on-blue);
+
+  /* ---- Stationery / ink-on-paper (the print sub-system) ----------------- */
+  /* Toner-friendly light family for letterhead, memos and printed documents. */
+  --paper: #FBF9F3;                   /* sheet fill                    */
+  --paper-edge: #F2EEE2;              /* recessed callout / panel fill */
+  --paper-deep: #ECE7D8;              /* deepest paper tone            */
+  --paper-shell: #E4E0D4;             /* desk behind the sheet         */
+  --ink: #1C1A15;                     /* primary ink                   */
+  --ink-2: #4C4840;                   /* body ink                      */
+  --ink-3: #7C766A;                   /* muted ink (labels)            */
+  --ink-4: #ABA596;                   /* faint ink (guides / rules)    */
+  --paper-rule: rgba(28,26,21,.16);   /* hairline on paper             */
+  --paper-rule-soft: rgba(28,26,21,.085);
+  --print-brand: #2E7E94;             /* the blue tick, in print ink   */
+  --print-key-native: #6E7A36;        /* sage key, print-safe          */
+  --print-key-bridge: #C2592F;        /* clay key, print-safe          */
+  --print-key-defer: #7A4A63;         /* plum key, print-safe          */
 }
