@@ -2460,8 +2460,6 @@ function Hero({
 Object.assign(__ds_scope, { Hero });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/sections/Hero.jsx", error: String((e && e.message) || e) }); }
 
-
-
 __ds_ns.Bolt = __ds_scope.Bolt;
 
 __ds_ns.Wordmark = __ds_scope.Wordmark;
@@ -2526,4 +2524,192 @@ __ds_ns.Epigraph = __ds_scope.Epigraph;
 
 __ds_ns.Hero = __ds_scope.Hero;
 
+})();
+
+/* E4 product components — compiled from components/src/e4/*.jsx */
+(function () {
+  var ns = window.AstrapMotorsDesignSystem_547f1f;
+  var Button = ns.Button, SectionHeading = ns.SectionHeading;
+  // ---- ProductMark (components/src/e4/ProductMark.jsx)
+function ProductMark({ code = "E4", name, style = {}, ...rest }) {
+  return /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", alignItems: "center", gap: 12, ...style }, ...rest }, /* @__PURE__ */ React.createElement(
+    "span",
+    {
+      style: {
+        fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)",
+        fontSize: 13,
+        letterSpacing: "0.2em",
+        color: "var(--text-eyebrow, #7D8590)",
+        border: "1px solid var(--line-strong, rgba(255,255,255,.1))",
+        padding: "5px 9px",
+        borderRadius: "var(--r-tag, 2px)"
+      }
+    },
+    code
+  ), name ? /* @__PURE__ */ React.createElement(
+    "span",
+    {
+      style: {
+        fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)",
+        fontSize: 11,
+        letterSpacing: "0.16em",
+        color: "var(--text-quaternary, #8C93A0)"
+      }
+    },
+    name
+  ) : null);
+}
+  ns.ProductMark = ProductMark;
+
+  // ---- SpecBlock (components/src/e4/SpecBlock.jsx)
+function SpecBlock({ items = [], footer, style = {}, ...rest }) {
+  const line = "1px solid var(--line-strong, rgba(255,255,255,.1))";
+  return /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      style: {
+        border: line,
+        borderRadius: "var(--r-card, 4px)",
+        background: "var(--bg, #0A0907)",
+        fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)",
+        fontSize: 11,
+        letterSpacing: "0.08em",
+        ...style
+      },
+      ...rest
+    },
+    /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))" } }, items.map((it, i) => /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        key: i,
+        style: {
+          padding: "12px 14px",
+          borderRight: i % 2 === 0 ? line : "none",
+          borderBottom: i < items.length - 2 || footer ? line : "none"
+        }
+      },
+      /* @__PURE__ */ React.createElement("div", { style: { color: "var(--text-mono-muted, #5D6470)" } }, it.label),
+      /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, marginTop: 4, color: "var(--text-primary, #E7EAF0)" } }, it.value)
+    ))),
+    footer ? /* @__PURE__ */ React.createElement("div", { style: { padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "baseline", color: "var(--text-primary, #E7EAF0)" } }, footer) : null
+  );
+}
+  ns.SpecBlock = SpecBlock;
+
+  // ---- StudyCard (components/src/e4/StudyCard.jsx)
+function StudyCard({ source, title, finding, href, linkLabel = "Read the study", style = {}, ...rest }) {
+  const card = /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      style: {
+        border: "1px solid var(--line, rgba(255,255,255,.07))",
+        borderRadius: "var(--r-card-lg, 6px)",
+        background: "var(--surface-card-sector, #0A0D11)",
+        padding: 26,
+        height: "100%",
+        boxSizing: "border-box",
+        ...style
+      }
+    },
+    /* @__PURE__ */ React.createElement("div", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: 11, letterSpacing: "0.16em", color: "var(--text-mono-muted, #5D6470)", paddingRight: href ? 34 : 0 } }, source),
+    /* @__PURE__ */ React.createElement("h3", { style: { margin: "10px 0", fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)", fontWeight: 600, fontSize: 21, lineHeight: 1.2, color: "var(--text-primary, #E7EAF0)" } }, title),
+    /* @__PURE__ */ React.createElement("p", { style: { margin: 0, fontSize: "var(--fs-body-sm, 14.5px)", lineHeight: 1.6, color: "var(--text-tertiary, #9AA3AF)" } }, finding),
+    href ? /* @__PURE__ */ React.createElement("div", { style: { marginTop: 18, fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: 13, color: "var(--text-eyebrow, #7D8590)" } }, linkLabel, " \u2192") : null
+  );
+  return href ? /* @__PURE__ */ React.createElement("a", { href, className: "am-card", ...rest }, card) : /* @__PURE__ */ React.createElement("div", { ...rest }, card);
+}
+  ns.StudyCard = StudyCard;
+
+  // ---- WaveContours (components/src/e4/WaveContours.jsx)
+function WaveContours({ lines = 4, height = 380, probe = 0.75, style = {}, ...rest }) {
+  const ys = Array.from({ length: lines }, (_, i) => 0.5 * height + i * 38 - (lines - 1) * 19 + 20);
+  const ops = [1, 0.8, 0.6, 0.45, 0.3, 0.2];
+  const px = probe != null ? Math.round(1280 * probe) : null;
+  return /* @__PURE__ */ React.createElement(
+    "svg",
+    {
+      "aria-hidden": "true",
+      viewBox: `0 0 1280 ${height}`,
+      preserveAspectRatio: "none",
+      style: { position: "absolute", left: 0, right: 0, bottom: 0, width: "100%", height, pointerEvents: "none", ...style },
+      ...rest
+    },
+    ys.map((y, i) => {
+      var _a;
+      return /* @__PURE__ */ React.createElement(
+        "path",
+        {
+          key: i,
+          d: `M0 ${y} C160 ${y - 28} 320 ${y + 28} 480 ${y} S800 ${y - 28} 960 ${y} S1200 ${y + 28} 1280 ${y + 4}`,
+          fill: "none",
+          stroke: "var(--contour, #2E7E94)",
+          strokeWidth: 1.2,
+          opacity: (_a = ops[i]) != null ? _a : 0.2
+        }
+      );
+    }),
+    px != null ? /* @__PURE__ */ React.createElement("g", null, /* @__PURE__ */ React.createElement("line", { x1: px, y1: ys[0] - 76, x2: px, y2: ys[0], stroke: "var(--clay-300, #D98A52)", strokeWidth: 1 }), /* @__PURE__ */ React.createElement("circle", { cx: px, cy: ys[0], r: 5, fill: "var(--clay-300, #D98A52)" })) : null
+  );
+}
+  ns.WaveContours = WaveContours;
+
+  // ---- PathStrip (components/src/e4/PathStrip.jsx)
+function PathStrip({ paths = [], cta, style = {}, ...rest }) {
+  const cell = {
+    padding: 24,
+    background: "var(--surface-card, #0C0F14)",
+    color: "var(--text-primary, #E7EAF0)",
+    textDecoration: "none",
+    display: "block"
+  };
+  const num = { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: 11, color: "var(--text-eyebrow, #7D8590)" };
+  const label = { fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)", fontWeight: 600, fontSize: 17, marginTop: 6 };
+  const count = paths.length + (cta ? 1 : 0);
+  return /* @__PURE__ */ React.createElement(
+    "nav",
+    {
+      "aria-label": "Find your way in",
+      style: {
+        display: "grid",
+        gridTemplateColumns: `repeat(auto-fit, minmax(${count > 4 ? 160 : 200}px, 1fr))`,
+        gap: 1,
+        background: "var(--line-strong, rgba(255,255,255,.1))",
+        border: "1px solid var(--line-strong, rgba(255,255,255,.1))",
+        borderRadius: "var(--r-card-lg, 6px)",
+        overflow: "hidden",
+        ...style
+      },
+      ...rest
+    },
+    paths.map((p, i) => /* @__PURE__ */ React.createElement("a", { key: i, href: p.href, style: cell }, /* @__PURE__ */ React.createElement("div", { style: num }, "C", i + 1), /* @__PURE__ */ React.createElement("div", { style: label }, p.label))),
+    cta ? /* @__PURE__ */ React.createElement("a", { href: cta.href, style: { ...cell, background: "var(--cta-bg, #5BE0FF)", color: "var(--cta-text, #06222B)" } }, /* @__PURE__ */ React.createElement("div", { style: { ...num, color: "inherit" } }, "C", paths.length + 1), /* @__PURE__ */ React.createElement("div", { style: label }, cta.label, " \u2192")) : null
+  );
+}
+  ns.PathStrip = PathStrip;
+
+  // ---- ProductFeature (components/src/e4/ProductFeature.jsx)
+function ProductFeature({
+  index = "04",
+  eyebrow = "OUR FIRST PRODUCT",
+  code = "E4",
+  name = "EURYBIA ENGINEERING ENVIRONMENT ENGINE",
+  title = /* @__PURE__ */ React.createElement(React.Fragment, null, "One engine. Your engineers and your agents run the ", /* @__PURE__ */ React.createElement("span", { className: "am-grad-brand" }, "same case.")),
+  body = "A watercraft engineering workbench. One TypeScript core drives the browser workbench, a local HTTP server and an MCP server \u2014 same inputs, same model version, same result, whoever asks.",
+  exploreHref = "https://e4.astrapemotors.com/",
+  exploreLabel = "Explore E4",
+  accessHref = "https://e4.astrapemotors.com/early-access/",
+  accessLabel = "Request early access",
+  cards = [
+    { kicker: "FOR PEOPLE", title: "Browser workbench", body: "Drag a mass in plan or profile, solve trim and heel, follow a CAD save. Works offline once installed." },
+    { kicker: "FOR AGENTS", title: "MCP server", body: "The same studies as tools, with contracts an agent can read \u2014 and a case a person can reopen." },
+    { kicker: "FOR THE RECORD", title: "Evidence archives", body: "Every save keeps inputs, assumptions, model version and an input hash. Reopen the exact study anywhere." }
+  ],
+  link = { label: "See the studies E4 checks against the tank", href: "https://e4.astrapemotors.com/studies/" },
+  compact = false,
+  style = {},
+  ...rest
+}) {
+  return /* @__PURE__ */ React.createElement("section", { style: { position: "relative", ...style }, ...rest }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: "var(--fs-mono, 12.5px)", letterSpacing: "var(--ls-mono, .28em)", color: "var(--text-eyebrow, #7D8590)" } }, index ? `${index} \u2014 ` : "", eyebrow), /* @__PURE__ */ React.createElement(ProductMark, { code, name })), /* @__PURE__ */ React.createElement(SectionHeading, { level: "contact", style: { marginTop: 24, maxWidth: 900 } }, title), /* @__PURE__ */ React.createElement("p", { style: { margin: "26px 0 0", fontSize: 18, lineHeight: 1.6, color: "var(--text-secondary, #A7AEB8)", maxWidth: 640 } }, body), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 34 } }, /* @__PURE__ */ React.createElement(Button, { href: exploreHref }, exploreLabel), accessHref ? /* @__PURE__ */ React.createElement(Button, { variant: "ghost", href: accessHref }, accessLabel) : null), !compact && cards && cards.length ? /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18, marginTop: 64 } }, cards.map((c, i) => /* @__PURE__ */ React.createElement("div", { key: i, style: { border: "var(--card-border, 1px solid rgba(255,255,255,.08))", borderRadius: "var(--r-card, 4px)", background: "var(--surface-card, #0C0F14)", padding: 26 } }, /* @__PURE__ */ React.createElement("div", { style: { width: "var(--keybar-w, 30px)", height: "var(--keybar-h, 3px)", background: "var(--text-tertiary, #9AA3AF)", marginBottom: 18 } }), /* @__PURE__ */ React.createElement("div", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: 11, letterSpacing: "0.16em", color: "var(--text-eyebrow, #7D8590)" } }, c.kicker), /* @__PURE__ */ React.createElement("h3", { style: { margin: "8px 0 10px", fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)", fontWeight: 600, fontSize: "var(--fs-card-title, 21px)", color: "var(--text-primary, #E7EAF0)" } }, c.title), /* @__PURE__ */ React.createElement("p", { style: { margin: 0, fontSize: "var(--fs-body-sm, 14.5px)", lineHeight: 1.6, color: "var(--text-tertiary, #9AA3AF)" } }, c.body)))) : null, link ? /* @__PURE__ */ React.createElement("div", { style: { marginTop: compact ? 28 : 40 } }, /* @__PURE__ */ React.createElement("a", { className: "am-arrow-link", href: link.href }, link.label, " ", /* @__PURE__ */ React.createElement("span", { className: "am-arr", "aria-hidden": "true" }, "\u2192"))) : null);
+}
+  ns.ProductFeature = ProductFeature;
 })();

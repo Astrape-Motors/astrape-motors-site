@@ -20,14 +20,14 @@
 <meta name="twitter:image" content="https://astrapemotors.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="../ds/support.js?v=20260704"></script>
+<script src="../ds/support.js?v=20261215"></script>
 </head>
 <body>
 <x-dc>
 <!-- @template name="Industry / sector page" description="Astrapē Motors sector page — hero, what-we-do-here, the four capabilities (linked), contact. One per market (automotive, marine, industrial, …). Markets stay neutral; capabilities carry the color." -->
 <helmet>
-<link rel="stylesheet" href="../ds/styles.css?v=20260704">
-<script src="../ds/_bundle.js?v=20260704"></script>
+<link rel="stylesheet" href="../ds/styles.css?v=20261215">
+<script src="../ds/_bundle.js?v=20261215"></script>
 <style>
   @media (max-width:860px){ #indFocus{grid-template-columns:1fr !important;} #indCaps{grid-template-columns:1fr 1fr !important;} }
   @media (max-width:560px){ #indCaps{grid-template-columns:1fr !important;} }
@@ -89,6 +89,13 @@
         <a href="/automation/" class="am-card" style="--k:#A8BE6E;"><x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.CapabilityCard" index="/03" title="Automation & Test" body="HIL / SIL rigs, test automation and validation pipelines that catch failures before the road or the water does." tag="HIL · SIL" accent="#A8BE6E" hint-size="100%,250px"></x-import></a>
         <a href="/rnd/" class="am-card" style="--k:#C79AD6;"><x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.CapabilityCard" index="/04" title="R&D & Consulting" body="Feasibility, prototyping and the messy early-stage problems — brought to a working, measurable result." tag="R&D" accent="#C79AD6" hint-size="100%,250px"></x-import></a>
       </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT — E4 (maritime sectors) -->
+  <section id="indProduct" style="padding:84px 8vw;border-top:1px solid rgba(255,255,255,.07);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.ProductFeature" compact="true" index="" eyebrow="FOR MARINE PLATFORMS" hint-size="100%,420px"></x-import>
     </div>
   </section>
 

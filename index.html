@@ -20,14 +20,14 @@
 <meta name="twitter:image" content="https://astrapemotors.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="ds/support.js?v=20260704"></script>
+<script src="ds/support.js?v=20261215"></script>
 </head>
 <body>
 <x-dc>
 <!-- @template name="Marketing homepage" description="Astrapē Motors full marketing homepage — nav, hero, capabilities, process, sectors, team, contact, footer. Composes the design-system components." -->
 <helmet>
-<link rel="stylesheet" href="ds/styles.css?v=20260704">
-<script src="ds/_bundle.js?v=20260704"></script>
+<link rel="stylesheet" href="ds/styles.css?v=20261215">
+<script src="ds/_bundle.js?v=20261215"></script>
 <style>
   #teamGrid,#teamGrid>div,#teamGrid>*{min-width:0;}
   @media (max-width:920px){
@@ -190,6 +190,13 @@
     </div>
   </section>
 
+  <!-- E4 — OUR FIRST PRODUCT -->
+  <section id="e4" style="padding:104px 8vw;border-top:1px solid rgba(255,255,255,.07);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.ProductFeature" index="04" hint-size="100%,760px"></x-import>
+    </div>
+  </section>
+
   <!-- CYBERNETICS QUOTE ROTATOR (all motion gated behind prefers-reduced-motion) -->
   <section id="cybernetics" style="position:relative;overflow:hidden;padding:96px 8vw;">
     <div data-parallax="0.2" style="position:absolute;inset:-12% 0;background:radial-gradient(ellipse 54% 64% at 50% 44%,color-mix(in srgb,#9B8CFF 12%,transparent),transparent 64%);pointer-events:none;" class="am-glow"></div>
@@ -225,7 +232,7 @@
     <div id="teamPanel" style="max-width:1240px;margin:0 auto;background:linear-gradient(165deg,#31242F 0%,#271B25 100%);border:1px solid rgba(255,255,255,0.055);border-radius:22px;box-shadow:0 36px 90px -34px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.07);padding:74px 60px;">
       <div id="teamGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
         <div>
-          <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.24em;color:#B3A6AF;margin-bottom:22px;">04 — WHO YOU WORK WITH</span>
+          <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.24em;color:#B3A6AF;margin-bottom:22px;">05 — WHO YOU WORK WITH</span>
           <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-0.02em;margin:0 0 22px;">Senior engineering.<br>No handoffs.</h2>
           <p style="font-size:17px;line-height:1.65;color:#BFB2BA;margin:0 0 18px;max-width:440px;">Astrapē is senior systems engineering, direct — no account manager, no junior bench. You work with the engineer doing the work, not a layer in front of it.</p>
           <p style="font-size:17px;line-height:1.65;color:#BFB2BA;margin:0 0 30px;max-width:440px;">When a project needs stamped, discipline-specific depth, we bring the right licensed PE onto the bench. Senior reach, a few projects at a time — that's how the hard ones get finished.</p>
@@ -257,6 +264,7 @@ class Component extends DCLogic {
         { label: "Capabilities", href: "#capabilities" },
         { label: "Sectors", href: "#sectors" },
         { label: "Process", href: "#process" },
+        { label: "E4", href: "#e4" },
         { label: "Engagements", href: "/engagements/", dot: true },
         { label: "About", href: "/about/" },
       ],
@@ -273,6 +281,7 @@ class Component extends DCLogic {
           { label: "Sectors", href: "#sectors" },
           { label: "Process", href: "#process" },
           { label: "Engagements", href: "/engagements/" },
+          { label: "E4 · our first product", href: "https://e4.astrapemotors.com/" },
         ] },
         { head: "THE FIRM", links: [
           { label: "About", href: "/about/" },

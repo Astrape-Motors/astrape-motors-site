@@ -57,8 +57,8 @@ placeholders.
 
 ## How it's built (to regenerate)
 These are **generated artifacts — never hand-edit them.** Rebuild from the templates:
-1. Copy the shared design system into `site/ds/`: `support.js`, `styles.css`, `tokens/`,
-   `patterns/`, and `_ds_bundle.js` → **renamed `_bundle.js`** (keep a leading underscore).
+1. Copy the shared design system into `site/ds/`: `support.js`, `styles.css`, `tokens.css`, `tokens/`,
+   `patterns/`, and `components/bundle.js` → **renamed `_bundle.js`** (keep a leading underscore).
    - **CRITICAL — the compiler ingests any non-underscore `.js` in the project as a source
      file.** A deployed copy named `bundle.js` (even markerless) gets swallowed into the next
      `_ds_bundle.js` compile, nesting a stale copy of every component inside the fresh one —
@@ -78,7 +78,8 @@ These are **generated artifacts — never hand-edit them.** Rebuild from the tem
 4. Rewrite cross-page links (`../<slug>/<File>.dc.html` → clean `/<slug>/`, home → `/`,
    flat `automotive.html` → `/automotive/`).
 5. Inject the per-page `<head>` block (title/description/canonical/OG/Twitter/favicon).
-6. Sectors: substitute each `industries.data.js` entry into the industry master.
+6. Sectors: substitute each `industries.data.js` entry into the industry master. Keep the `#indProduct` section (E4, compact) only for entries with a `product` — marine and government — setting the ProductFeature `eyebrow` from `product.eyebrow`; drop it from the others.
+7. E4 subsite → `/site-e4/` (its own deploy root for e4.astrapemotors.com, with its own `ds/`, `CNAME`, `.nojekyll`, sitemap): `e4-home` → `/`, `e4-studies` → `/studies/`, `e4-early-access` → `/early-access/`; one `/<key>/` page per `e4-audiences.data.js` entry from the `e4-audience` master (ids `audLabel` / `audTitle` / `audLede` / `audS0..3` / `audKeep`), and one `/studies/<key>/` page per `e4-studies.data.js` entry from the `e4-study` master (ids `st*`). The nav marks the current section with `aria-current`.
 
 ## Social share card
 `og-image.png` (1200×630, `twitter:card = summary_large_image`) and `favicon.svg` are the

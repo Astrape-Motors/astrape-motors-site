@@ -6,21 +6,13 @@
    read as raised. The people panel FLOATS on a big soft drop shadow. Motion is
    minimal: a slow marquee and a gentle bolt float — no bounces, no spring.
    ========================================================================== */
+/* Every value that was a token here now lives in project/tokens.json, compiled to
+   project/tokens.css (styles.css loads it first; the Design System page loads it
+   for its previews). What stays below is what tokens.json cannot hold. */
 :root {
   /* ---- Glow (CTA + lightning mark) -------------------------------------- */
-  --glow-subtle: 10px;
-  --glow-default: 30px;
-  --glow-charged: 44px;
   --glow: var(--glow-subtle);   /* production default = Subtle           */
   /* usage: box-shadow: 0 0 var(--glow) color-mix(in srgb, var(--accent) 40%, transparent); */
-
-  /* ---- Floating people panel -------------------------------------------- */
-  --shadow-panel: 0 36px 90px -34px rgba(0, 0, 0, 0.75),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.07);
-
-  /* ---- Recessed "method" band (double inset, top & bottom) -------------- */
-  --shadow-recessed: inset 0 19px 32px -18px rgba(0, 0, 0, 0.72),
-                     inset 0 -19px 32px -18px rgba(0, 0, 0, 0.72);
 
   /* ---- Card border ------------------------------------------------------- */
   --card-border: 1px solid rgba(255, 255, 255, 0.08); /* @kind other */
@@ -42,6 +34,7 @@
   --dur-marquee: 24s; /* @kind other */
   --dur-float: 5s; /* @kind other */
 }
+
 
 /* ---- Brand keyframes (available globally) ------------------------------- */
 @keyframes amMarq { to { transform: translateX(-50%); } }
