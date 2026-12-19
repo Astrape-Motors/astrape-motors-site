@@ -20,14 +20,14 @@
 <meta name="twitter:image" content="https://astrapemotors.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="ds/support.js?v=20261215"></script>
+<script src="ds/support.js?v=20261218"></script>
 </head>
 <body>
 <x-dc>
 <!-- @template name="Marketing homepage" description="Astrapē Motors full marketing homepage — nav, hero, capabilities, process, sectors, team, contact, footer. Composes the design-system components." -->
 <helmet>
-<link rel="stylesheet" href="ds/styles.css?v=20261215">
-<script src="ds/_bundle.js?v=20261215"></script>
+<link rel="stylesheet" href="ds/styles.css?v=20261218">
+<script src="ds/_bundle.js?v=20261218"></script>
 <style>
   #teamGrid,#teamGrid>div,#teamGrid>*{min-width:0;}
   @media (max-width:920px){
@@ -190,10 +190,10 @@
     </div>
   </section>
 
-  <!-- E4 — OUR FIRST PRODUCT -->
-  <section id="e4" style="padding:104px 8vw;border-top:1px solid rgba(255,255,255,.07);">
+  <!-- EURYBIA — OUR PRODUCTS (Designer, E4, Investigator planned) -->
+  <section id="eurybia" style="padding:104px 8vw;border-top:1px solid rgba(255,255,255,.07);">
     <div style="max-width:1180px;margin:0 auto;">
-      <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.ProductFeature" index="04" hint-size="100%,760px"></x-import>
+      <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.ProductFeature" index="04" eyebrow="OUR PRODUCTS" code="EURYBIA" name="WATERCRAFT ENGINEERING" title-lead="Build it. Study it." title-accent="Compare it." body="Eurybia is our family of engineering products for high-performance watercraft. Designer turns a hull into plates you can cut and weld, E4 runs the engineering studies, and Investigator, still planned, will compare whole designs." explore-href="https://e4.astrapemotors.com/eurybia/" explore-label="Explore Eurybia" access-href="" cards="{{ famCards }}" link="{{ famLink }}" hint-size="100%,820px"></x-import>
     </div>
   </section>
 
@@ -260,11 +260,17 @@
 class Component extends DCLogic {
   renderVals() {
     return {
+      famCards: [
+        { kicker: "EPD · DESIGNER", title: "Every edge is a seam you can build.", body: "A hull-design kernel for plate-built craft. Sections become panels, cut and weld lists and certified hydrostatics. Anything ambiguous is refused with a reason.", href: "https://designer.astrapemotors.com/", linkLabel: "Explore Designer" },
+        { kicker: "E4", title: "Your engineers and your agents run the same case.", body: "A watercraft engineering workbench. One core drives the browser, a local HTTP server and an MCP server: same inputs, same model version, same result.", href: "https://e4.astrapemotors.com/", linkLabel: "Explore E4" },
+        { kicker: "PLANNED · INVESTIGATOR", title: "Compare whole designs.", body: "Will put versioned designs through the same scenarios and requirements, and show what passes, what fails and what's still unproven.", href: "https://designer.astrapemotors.com/investigator/", linkLabel: "About Investigator" },
+      ],
+      famLink: { label: "See where Designer and E4 meet", href: "https://e4.astrapemotors.com/eurybia/#meet" },
       navLinks: [
         { label: "Capabilities", href: "#capabilities" },
         { label: "Sectors", href: "#sectors" },
         { label: "Process", href: "#process" },
-        { label: "E4", href: "#e4" },
+        { label: "Eurybia", href: "#eurybia" },
         { label: "Engagements", href: "/engagements/", dot: true },
         { label: "About", href: "/about/" },
       ],
@@ -281,7 +287,8 @@ class Component extends DCLogic {
           { label: "Sectors", href: "#sectors" },
           { label: "Process", href: "#process" },
           { label: "Engagements", href: "/engagements/" },
-          { label: "E4 · our first product", href: "https://e4.astrapemotors.com/" },
+          { label: "E4 workbench", href: "https://e4.astrapemotors.com/" },
+          { label: "Designer", href: "https://designer.astrapemotors.com/" },
         ] },
         { head: "THE FIRM", links: [
           { label: "About", href: "/about/" },
