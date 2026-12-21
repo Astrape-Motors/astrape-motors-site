@@ -1,0 +1,29 @@
+# Astrapē Motors
+
+> Astrapē Motors (also written Astrape Motors) is a systems engineering firm in Athens, Ohio: electric motors, controls and software for vehicles, vessels, machines and the lab. It also makes Eurybia, a family of engineering programs for high-performance watercraft.
+
+## Pages
+
+- [Astrapē Motors — Systems engineering and Eurybia watercraft software](https://astrapemotors.com/): Systems engineering for electric motors, controls and software, and Eurybia, our software for designing and studying high-performance watercraft.
+- [Capabilities — Astrapē Motors](https://astrapemotors.com/capabilities/): The cybernetic loop and four disciplines — electrification, controls, automation & test, and R&D — with systems integration, the work we do most.
+- [Systems Engineering — Astrapē Motors](https://astrapemotors.com/systems-engineering/): We run every project as a system with a life cycle — to ISO/IEC/IEEE 15288 and the ISO/IEC JTC 1/SC 7 standards. INCOSE, SAE and IEEE members.
+- [Engagements — Astrapē Motors](https://astrapemotors.com/engagements/): Six concrete ways to hire Astrapē — feasibility sprint, system architecture, controls bring-up, validation rig, industrial automation rescue and prototype integration.
+- [Systems Integration — Astrapē Motors](https://astrapemotors.com/integration/): The work we do most: subsystems that were never meant to work together, made to behave as one machine — requirements, interfaces, architecture, bring-up, V&V.
+- [Electrification — Astrapē Motors](https://astrapemotors.com/electrification/): EV and hybrid powertrain architecture, battery and power-electronics integration, and energy management — specified and integrated at the system level.
+- [Controls — Astrapē Motors](https://astrapemotors.com/controls/): Embedded control software, model-based design, calibration and supervisory strategy for real powertrains and machines.
+- [Automation & Test — Astrapē Motors](https://astrapemotors.com/automation/): HIL and SIL rigs, test automation and validation pipelines that catch failures before the road or the water does.
+- [R&D & Consulting — Astrapē Motors](https://astrapemotors.com/rnd/): Feasibility, prototyping and the messy early-stage problems — brought to a working, measurable result.
+- [Automotive — Astrapē Motors](https://astrapemotors.com/automotive/): We architect, integrate and validate electric and hybrid drive systems for passenger, commercial and off-highway vehicles — motor and inverter integration, supervisory control, and the rigs that prove it before it reaches the road.
+- [Marine propulsion and Eurybia hull software — Astrapē Motors](https://astrapemotors.com/marine/): Electric and hybrid propulsion, power and automation for vessels, plus Eurybia: our software for designing plate-built hulls and studying how they perform.
+- [Industrial — Astrapē Motors](https://astrapemotors.com/industrial/): Factory automation, electric drives and motion control for production lines and heavy machinery — built to run a shift, every shift.
+- [Agricultural — Astrapē Motors](https://astrapemotors.com/agricultural/): Electrified and autonomous off-highway equipment — tractors, harvesters and the control systems that run them through a season in the dirt.
+- [Energy & Power — Astrapē Motors](https://astrapemotors.com/energy/): Stationary storage, microgrids and charging infrastructure — power electronics and controls built for the field, not the lab bench.
+- [Government & Defense — Astrapē Motors](https://astrapemotors.com/government/): Ruggedized electric and hybrid powertrains for ground and marine platforms where failure isn't an option and the environment is the enemy.
+- [About — Astrapē Motors](https://astrapemotors.com/about/): Senior systems engineering, direct. A senior core and a deep bench of licensed PEs, brought in when a project needs stamped, specific depth.
+- [Join the bench — Astrapē Motors](https://astrapemotors.com/bench/): For licensed PEs: the disciplines we call on, how the bench works, and what we ask. Bring your stamp to real systems.
+
+## Related sites
+
+- [Eurybia — Designer, E4 and Investigator · Astrapē Motors](https://eurybia.astrapemotors.com/): Eurybia is a family of separate programs for high-performance watercraft: Designer builds the hull, E4 studies it, Investigator (planned) compares designs. Map: https://eurybia.astrapemotors.com/llms.txt
+- [E4 — Eurybia Engineering Environment Engine · Astrapē Motors](https://e4.astrapemotors.com/): A watercraft engineering workbench. Hydrostatics, trim, righting and resistance studies that people and agents run as the same case — checked against the tank. Map: https://e4.astrapemotors.com/llms.txt
+- [Eurybia Parametric Designer · Astrapē Motors](https://designer.astrapemotors.com/): A hull-design kernel for plate-built craft. Every panel edge is a seam you can build; anything ambiguous is refused with a reason. Map: https://designer.astrapemotors.com/llms.txt

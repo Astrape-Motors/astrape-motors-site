@@ -1,3 +1,10 @@
+// Text-extraction spacing: items laid out side by side in a flex or grid row get a plain
+// " " between them, so a crawler or any textContent reader sees "Explore E4 Explore Designer",
+// not "Explore E4Explore Designer". Whitespace between flex/grid items is never rendered, so
+// nothing changes on screen. Scoped to this bundle: window.React itself is untouched.
+(function (React) {
+
+
 (() => {
 
 const __ds_ns = (window.AstrapMotorsDesignSystem_547f1f = window.AstrapMotorsDesignSystem_547f1f || {});
@@ -46,12 +53,6 @@ Object.assign(__ds_scope, { Bolt });
 
 // components/brand/Wordmark.jsx
 try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * The full Astrapē Motors wordmark lockup: lightning mark + "ASTRAPE MOTORS"
- * set in Space Grotesk 700 with wide tracking. "MOTORS" sits at reduced
- * opacity. Use in the nav, footer, and any brand header.
- */
 function Wordmark({
   size = 15,
   showBolt = true,
@@ -63,37 +64,32 @@ function Wordmark({
   ...rest
 }) {
   const boltH = Math.round(size * 1.65);
-  return /*#__PURE__*/React.createElement("span", _extends({
-    style: {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: 13,
-      ...style
-    }
-  }, rest), showBolt && /*#__PURE__*/React.createElement(__ds_scope.Bolt, {
-    size: boltH,
-    color: boltColor,
-    glow: glow
-  }), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
-      fontWeight: 700,
-      fontSize: size,
-      letterSpacing: "var(--ls-wordmark, 0.2em)",
-      color,
-      whiteSpace: "nowrap"
-    }
-  }, "ASTRAP", /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: accentColor,
-      textShadow: glow ? `0 0 5px color-mix(in srgb, ${accentColor} 22%, transparent)` : "none"
-    }
-  }, "\u0112"), " ", /*#__PURE__*/React.createElement("span", {
-    style: {
-      opacity: 0.45,
-      fontWeight: 500
-    }
-  }, "MOTORS")));
+  return /* @__PURE__ */ React.createElement(
+    "span",
+    {
+      style: { display: "inline-flex", alignItems: "center", gap: 13, ...style },
+      ...rest
+    },
+    showBolt && /* @__PURE__ */ React.createElement(__ds_scope.Bolt, { size: boltH, color: boltColor, glow }),
+    /* @__PURE__ */ React.createElement(
+      "span",
+      {
+        style: {
+          fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
+          fontWeight: 700,
+          fontSize: size,
+          letterSpacing: "var(--ls-wordmark, 0.2em)",
+          color,
+          whiteSpace: "nowrap",
+          textTransform: "uppercase"
+        }
+      },
+      "Astrap",
+      /* @__PURE__ */ React.createElement("span", { style: { color: accentColor, textShadow: glow ? `0 0 5px color-mix(in srgb, ${accentColor} 22%, transparent)` : "none" } }, "\u0113"),
+      " ",
+      /* @__PURE__ */ React.createElement("span", { style: { opacity: 0.45, fontWeight: 500 } }, "Motors")
+    )
+  );
 }
 Object.assign(__ds_scope, { Wordmark });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/brand/Wordmark.jsx", error: String((e && e.message) || e) }); }
@@ -711,17 +707,6 @@ Object.assign(__ds_scope, { RecruitPanel });
 
 // components/content/SectorCard.jsx
 try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Neutral market / sector card. A bordered dark card naming a market we work
- * in (Automotive, Marine, …) with a short blurb and a mono spec row. Markets
- * stay NEUTRAL — never key a sector card to a discipline color. When `href` is
- * set it becomes a link via the shared `.am-card` affordance (corner arrow
- * chip + hover lift, neutral blue key); without `href` it is a flat container.
- *
- * `size="lg"` is the wide 2-up treatment (Automotive / Marine), default is the
- * 4-up grid card.
- */
 function SectorCard({
   title,
   body,
@@ -733,58 +718,68 @@ function SectorCard({
 }) {
   const tagList = Array.isArray(tags) ? tags : tags ? String(tags).split(/\s*[|,]\s*/) : [];
   const titleSize = size === "lg" ? 25 : 22;
-  const inner = /*#__PURE__*/React.createElement("div", {
-    style: {
-      border: "1px solid rgba(255,255,255,.08)",
-      borderRadius: "var(--r-card-lg, 6px)",
-      background: "var(--surface-card-sector, #0A0D11)",
-      padding: "28px 26px",
-      display: "flex",
-      flexDirection: "column",
-      height: "100%",
-      minWidth: 0,
-      boxSizing: "border-box"
-    }
-  }, /*#__PURE__*/React.createElement("h3", {
-    style: {
-      fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
-      fontWeight: 600,
-      fontSize: titleSize,
-      margin: size === "lg" ? "0 0 12px" : "0 0 10px",
-      paddingRight: href ? 34 : 0,
-      color: "var(--text-primary, #E7EAF0)"
-    }
-  }, title), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: "var(--fs-body-sm, 14.5px)",
-      lineHeight: 1.6,
-      color: "var(--text-tertiary, #9AA3AF)",
-      margin: "0 0 20px",
-      flex: 1
-    }
-  }, body), tagList.length > 0 && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 16,
-      flexWrap: "wrap",
-      fontFamily: "var(--font-mono, monospace)",
-      fontSize: 11,
-      letterSpacing: ".04em",
-      color: "var(--text-quaternary, #8c93a0)"
-    }
-  }, tagList.map((t, i) => /*#__PURE__*/React.createElement("span", {
-    key: i
-  }, t))));
+  const inner = /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      style: {
+        border: "1px solid rgba(255,255,255,.08)",
+        borderRadius: "var(--r-card-lg, 6px)",
+        background: "var(--surface-card-sector, #0A0D11)",
+        padding: "28px 26px",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        minWidth: 0,
+        boxSizing: "border-box"
+      }
+    },
+    /* @__PURE__ */ React.createElement(
+      "h3",
+      {
+        style: {
+          fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
+          fontWeight: 600,
+          fontSize: titleSize,
+          margin: size === "lg" ? "0 0 12px" : "0 0 10px",
+          paddingRight: href ? 34 : 0,
+          color: "var(--text-primary, #E7EAF0)"
+        }
+      },
+      href ? /* @__PURE__ */ React.createElement("a", { href, className: "am-stretch" }, title) : title
+    ),
+    /* @__PURE__ */ React.createElement(
+      "p",
+      {
+        style: {
+          fontSize: "var(--fs-body-sm, 14.5px)",
+          lineHeight: 1.6,
+          color: "var(--text-tertiary, #9AA3AF)",
+          margin: "0 0 20px",
+          flex: 1
+        }
+      },
+      body
+    ),
+    tagList.length > 0 && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          display: "flex",
+          gap: 16,
+          flexWrap: "wrap",
+          fontFamily: "var(--font-mono, monospace)",
+          fontSize: 11,
+          letterSpacing: ".04em",
+          color: "var(--text-quaternary, #8c93a0)"
+        }
+      },
+      tagList.map((t, i) => /* @__PURE__ */ React.createElement("span", { key: i }, t))
+    )
+  );
   if (href) {
-    return /*#__PURE__*/React.createElement("a", _extends({
-      href: href,
-      className: "am-card",
-      style: style
-    }, rest), inner);
+    return /* @__PURE__ */ React.createElement("div", { className: "am-card", style, ...rest }, inner);
   }
-  return /*#__PURE__*/React.createElement("div", _extends({
-    style: style
-  }, rest), inner);
+  return /* @__PURE__ */ React.createElement("div", { style, ...rest }, inner);
 }
 Object.assign(__ds_scope, { SectorCard });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/SectorCard.jsx", error: String((e && e.message) || e) }); }
@@ -1706,113 +1701,117 @@ Object.assign(__ds_scope, { Tag });
 
 // components/content/CapabilityCard.jsx
 try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Color-keyed capability card. Each card is keyed to one discipline via
- * `accent` (blue / clay / sage / plum) — a key bar, a mono /0N index, a solid
- * Space Grotesk title, body copy, and a discipline tag. Flat (4px radius),
- * 1px hairline border. Color = discipline; the card itself stays dark.
- */
 function CapabilityCard({
   index,
   title,
   body,
   tag,
   accent = "var(--accent, #5BE0FF)",
+  href,
   style = {},
   ...rest
 }) {
-  return /*#__PURE__*/React.createElement("div", _extends({
-    style: {
-      // Flex column so the card splits into header / body / footer: the body
-      // grows and the tag pins to the bottom, keeping tags aligned across a
-      // row of cards no matter how long each body runs. Needs the card to
-      // fill its grid cell — height:100% + a stretching grid (the default).
-      display: "flex",
-      flexDirection: "column",
-      height: "100%",
-      boxSizing: "border-box",
-      background: "var(--surface-card, #0C0F14)",
-      border: "var(--card-border, 1px solid rgba(255,255,255,.08))",
-      borderRadius: "var(--r-card, 4px)",
-      padding: "28px 24px",
-      ...style
-    }
-  }, rest), /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: "var(--keybar-w, 30px)",
-      height: "var(--keybar-h, 3px)",
-      background: accent,
-      borderRadius: 2,
-      marginBottom: 18
-    }
-  }), index && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "var(--font-mono, monospace)",
-      fontSize: 12,
-      color: accent,
-      marginBottom: 22
-    }
-  }, index), /*#__PURE__*/React.createElement("h3", {
-    style: {
-      fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
-      fontWeight: 600,
-      fontSize: "var(--fs-card-title, 21px)",
-      margin: "0 0 12px",
-      color: "var(--text-primary, #E7EAF0)"
-    }
-  }, title), /*#__PURE__*/React.createElement("p", {
-    style: {
-      flex: 1,
-      fontSize: "var(--fs-body-sm, 14.5px)",
-      lineHeight: 1.6,
-      color: "var(--text-tertiary, #9AA3AF)",
-      margin: tag ? "0 0 18px" : 0
-    }
-  }, body), tag && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(__ds_scope.Tag, {
-    color: accent
-  }, tag)));
+  return /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      style: {
+        // Flex column so the card splits into header / body / footer: the body
+        // grows and the tag pins to the bottom, keeping tags aligned across a
+        // row of cards no matter how long each body runs. Needs the card to
+        // fill its grid cell — height:100% + a stretching grid (the default).
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        boxSizing: "border-box",
+        background: "var(--surface-card, #0C0F14)",
+        border: "var(--card-border, 1px solid rgba(255,255,255,.08))",
+        borderRadius: "var(--r-card, 4px)",
+        padding: "28px 24px",
+        ...style
+      },
+      ...rest
+    },
+    /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          width: "var(--keybar-w, 30px)",
+          height: "var(--keybar-h, 3px)",
+          background: accent,
+          borderRadius: 2,
+          marginBottom: 18
+        }
+      }
+    ),
+    index && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          fontFamily: "var(--font-mono, monospace)",
+          fontSize: 12,
+          color: accent,
+          marginBottom: 22
+        }
+      },
+      index
+    ),
+    /* @__PURE__ */ React.createElement(
+      "h3",
+      {
+        style: {
+          fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
+          fontWeight: 600,
+          fontSize: "var(--fs-card-title, 21px)",
+          margin: "0 0 12px",
+          color: "var(--text-primary, #E7EAF0)"
+        }
+      },
+      href ? /* @__PURE__ */ React.createElement("a", { href, className: "am-stretch" }, title) : title
+    ),
+    /* @__PURE__ */ React.createElement(
+      "p",
+      {
+        style: {
+          flex: 1,
+          fontSize: "var(--fs-body-sm, 14.5px)",
+          lineHeight: 1.6,
+          color: "var(--text-tertiary, #9AA3AF)",
+          margin: tag ? "0 0 18px" : 0
+        }
+      },
+      body
+    ),
+    tag && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(__ds_scope.Tag, { color: accent }, tag))
+  );
 }
 Object.assign(__ds_scope, { CapabilityCard });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/CapabilityCard.jsx", error: String((e && e.message) || e) }); }
 
 // components/navigation/SiteFooter.jsx
 try { (() => {
-/**
- * Astrapē site footer — the canonical page foot. Two variants:
- *   • "full" (default) — wordmark + mono tagline (and an optional location
- *     line) on the left, link columns on the right, mono baseline below.
- *   • "slim" — a single mono line (wordmark text + location · email · ©),
- *     for detail / service pages that don't need the columns.
- * Prop-driven so pages adjust the columns; defaults match the homepage.
- * Replaces the inlined <footer> that used to live in every template.
- */
 function SiteFooter({
   variant = "full",
-  tagline = /*#__PURE__*/React.createElement(React.Fragment, null, "Systems engineering \xB7 making things move", /*#__PURE__*/React.createElement("br", null), "Electric motors & software \xB7 land, sea & lab"),
+  tagline = /* @__PURE__ */ React.createElement(React.Fragment, null, "Systems engineering \xB7 making things move", /* @__PURE__ */ React.createElement("br", null), "Electric motors & software \xB7 land, sea & lab"),
   locationLine,
-  columns = [{
-    head: "EXPLORE",
-    links: [{
-      label: "Capabilities",
-      href: "#capabilities"
-    }, {
-      label: "Sectors",
-      href: "#sectors"
-    }, {
-      label: "Process",
-      href: "#process"
-    }]
-  }, {
-    head: "CONTACT",
-    links: [{
-      label: "hello@astrapemotors.com",
-      href: "mailto:hello@astrapemotors.com"
-    }, {
-      label: "Start a project",
-      href: "#contact"
-    }]
-  }],
+  columns = [
+    { head: "EXPLORE", links: [
+      { label: "Capabilities", href: "/capabilities/" },
+      { label: "Sectors", href: "/#sectors" },
+      { label: "Process", href: "/#process" },
+      { label: "Engagements", href: "/engagements/" },
+      { label: "About", href: "/about/" }
+    ] },
+    { head: "EURYBIA", links: [
+      { label: "The Eurybia family", href: "https://eurybia.astrapemotors.com/" },
+      { label: "Designer", href: "https://designer.astrapemotors.com/" },
+      { label: "E4 workbench", href: "https://e4.astrapemotors.com/" }
+    ] },
+    { head: "CONTACT", links: [
+      { label: "hello@astrapemotors.com", href: "mailto:hello@astrapemotors.com" },
+      { label: "projects@astrapemotors.com", href: "mailto:projects@astrapemotors.com" },
+      { label: "Join the bench", href: "/bench/" }
+    ] }
+  ],
   year = 2026,
   location = "Athens, Ohio",
   domain = "astrapemotors.com",
@@ -1822,149 +1821,12 @@ function SiteFooter({
   style
 }) {
   if (variant === "slim") {
-    return /*#__PURE__*/React.createElement("footer", {
-      style: {
-        padding: "30px 8vw",
-        borderTop: "1px solid var(--line)",
-        background: "var(--bg-footer)",
-        ...style
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        maxWidth,
-        margin: "0 auto",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: 14,
-        fontFamily: "var(--font-mono)",
-        fontSize: 11.5,
-        color: "var(--text-mono-muted)",
-        letterSpacing: ".04em"
-      }
-    }, /*#__PURE__*/React.createElement("a", {
-      href: homeHref,
-      style: {
-        color: "var(--text-tertiary)",
-        textDecoration: "none",
-        letterSpacing: ".18em"
-      }
-    }, "ASTRAP\u0112 MOTORS"), /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: "flex",
-        gap: 22,
-        flexWrap: "wrap",
-        alignItems: "center"
-      }
-    }, location ? /*#__PURE__*/React.createElement("span", null, location) : null, email ? /*#__PURE__*/React.createElement("a", {
-      href: `mailto:${email}`,
-      style: {
-        color: "var(--text-mono-muted)",
-        textDecoration: "none"
-      }
-    }, email) : null, /*#__PURE__*/React.createElement("span", null, "\xA9 ", year, " \xB7 ", domain))));
+    return /* @__PURE__ */ React.createElement("footer", { style: { padding: "30px 8vw", borderTop: "1px solid var(--line)", background: "var(--bg-footer)", ...style } }, /* @__PURE__ */ React.createElement("div", { style: { maxWidth, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 14, fontFamily: "var(--font-mono)", fontSize: 11.5, color: "var(--text-mono-muted)", letterSpacing: ".04em" } }, /* @__PURE__ */ React.createElement("a", { href: homeHref, style: { color: "var(--text-tertiary)", textDecoration: "none", letterSpacing: ".18em", textTransform: "uppercase" } }, "Astrap\u0113 Motors"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 22, flexWrap: "wrap", alignItems: "center" } }, location ? /* @__PURE__ */ React.createElement("span", null, location) : null, email ? /* @__PURE__ */ React.createElement("a", { href: `mailto:${email}`, style: { color: "var(--text-mono-muted)", textDecoration: "none" } }, email) : null, /* @__PURE__ */ React.createElement("span", null, "\xA9 ", year, " \xB7 ", domain))));
   }
-  const col = {
-    display: "flex",
-    flexDirection: "column",
-    gap: 10
-  };
-  const head = {
-    fontFamily: "var(--font-mono)",
-    fontSize: 11,
-    color: "var(--text-mono-muted)",
-    letterSpacing: ".16em",
-    marginBottom: 4
-  };
-  const link = {
-    color: "var(--text-tertiary)",
-    textDecoration: "none",
-    fontSize: 14
-  };
-  return /*#__PURE__*/React.createElement("footer", {
-    style: {
-      padding: "54px 8vw",
-      borderTop: "1px solid var(--line)",
-      background: "var(--bg-footer)",
-      ...style
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxWidth,
-      margin: "0 auto",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "flex-start",
-      gap: 40,
-      flexWrap: "wrap"
-    }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("a", {
-    href: homeHref,
-    style: {
-      display: "inline-flex",
-      textDecoration: "none"
-    },
-    "aria-label": "Astrap\u0113 Motors \u2014 home"
-  }, /*#__PURE__*/React.createElement(__ds_scope.Wordmark, {
-    size: 14,
-    glow: false
-  })), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontFamily: "var(--font-mono)",
-      fontSize: 12,
-      color: "var(--text-mono-muted)",
-      lineHeight: 1.7,
-      margin: "14px 0 0"
-    }
-  }, tagline), locationLine && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 8,
-      marginTop: 16,
-      fontFamily: "var(--font-mono)",
-      fontSize: 12.5,
-      letterSpacing: ".04em",
-      color: "var(--text-tertiary)"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      width: 5,
-      height: 5,
-      borderRadius: "50%",
-      background: "var(--brand-blue, #5BE0FF)",
-      display: "inline-block",
-      flex: "none"
-    }
-  }), locationLine)), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 56,
-      flexWrap: "wrap"
-    }
-  }, columns.map(c => /*#__PURE__*/React.createElement("div", {
-    key: c.head,
-    style: col
-  }, /*#__PURE__*/React.createElement("span", {
-    style: head
-  }, c.head), c.links.map(l => /*#__PURE__*/React.createElement("a", {
-    key: l.label,
-    href: l.href,
-    style: link
-  }, l.label)))))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxWidth,
-      margin: "40px auto 0",
-      fontFamily: "var(--font-mono)",
-      fontSize: 11.5,
-      color: "var(--text-faint)",
-      display: "flex",
-      justifyContent: "space-between",
-      flexWrap: "wrap",
-      gap: 10
-    }
-  }, /*#__PURE__*/React.createElement("span", null, "\xA9 ", year, " ASTRAP\u0112 MOTORS"), location ? /*#__PURE__*/React.createElement("span", null, location) : null, /*#__PURE__*/React.createElement("span", null, domain)));
+  const col = { display: "flex", flexDirection: "column", gap: 10 };
+  const head = { fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-mono-muted)", letterSpacing: ".16em", marginBottom: 4 };
+  const link = { color: "var(--text-tertiary)", textDecoration: "none", fontSize: 14 };
+  return /* @__PURE__ */ React.createElement("footer", { style: { padding: "54px 8vw", borderTop: "1px solid var(--line)", background: "var(--bg-footer)", ...style } }, /* @__PURE__ */ React.createElement("div", { style: { maxWidth, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 40, flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("a", { href: homeHref, style: { display: "inline-flex", textDecoration: "none" }, "aria-label": "Astrap\u0113 Motors \u2014 home" }, /* @__PURE__ */ React.createElement(__ds_scope.Wordmark, { size: 14, glow: false })), /* @__PURE__ */ React.createElement("p", { style: { fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--text-mono-muted)", lineHeight: 1.7, margin: "14px 0 0" } }, tagline), locationLine && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 16, fontFamily: "var(--font-mono)", fontSize: 12.5, letterSpacing: ".04em", color: "var(--text-tertiary)" } }, /* @__PURE__ */ React.createElement("span", { style: { width: 5, height: 5, borderRadius: "50%", background: "var(--brand-blue, #5BE0FF)", display: "inline-block", flex: "none" } }), locationLine)), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 56, flexWrap: "wrap" } }, columns.map((c) => /* @__PURE__ */ React.createElement("div", { key: c.head, style: col }, /* @__PURE__ */ React.createElement("span", { style: head }, c.head), c.links.map((l) => /* @__PURE__ */ React.createElement("a", { key: l.label, href: l.href, style: link }, l.label)))))), /* @__PURE__ */ React.createElement("div", { style: { maxWidth, margin: "40px auto 0", fontFamily: "var(--font-mono)", fontSize: 11.5, color: "var(--text-faint)", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10 } }, /* @__PURE__ */ React.createElement("span", { style: { textTransform: "uppercase" } }, "\xA9 ", year, " Astrap\u0113 Motors"), location ? /* @__PURE__ */ React.createElement("span", null, location) : null, /* @__PURE__ */ React.createElement("span", null, domain)));
 }
 Object.assign(__ds_scope, { SiteFooter });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/SiteFooter.jsx", error: String((e && e.message) || e) }); }
@@ -2048,20 +1910,12 @@ Object.assign(__ds_scope, { SiteNav });
 
 // components/sections/ContactCTA.jsx
 try { (() => {
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-/**
- * Closing contact moment — the FOCAL "let's build something that moves" beat
- * that ends nearly every page. Centered: a glowing bolt, a contact-scale
- * heading, one line of copy, and a single primary CTA (optionally beside a
- * mono mailto). Composes Bolt + SectionHeading + Button so the moment stays
- * identical everywhere instead of being re-inlined per page.
- */
 function ContactCTA({
   heading = "Let's build something that moves.",
-  body = "Tell us about the platform, the system, or the problem — sensor to actuator. We'll tell you straight whether we can help.",
+  body = "Tell us about the platform, the system, or the problem \u2014 sensor to actuator. We'll tell you straight whether we can help.",
   ctaLabel = "Start a project",
   ctaHref = "mailto:projects@astrapemotors.com",
-  email = "hello@astrapemotors.com",
+  email,
   bolt = true,
   boltFloat = true,
   glow = true,
@@ -2074,76 +1928,63 @@ function ContactCTA({
   style = {},
   ...rest
 }) {
-  return /*#__PURE__*/React.createElement("section", _extends({
-    id: id,
-    style: {
-      position: "relative",
-      overflow: "hidden",
-      padding,
-      textAlign: "center",
-      ...style
-    }
-  }, rest), glow && /*#__PURE__*/React.createElement("div", {
-    className: "am-glow",
-    "data-parallax": parallax ? 0.15 : undefined,
-    style: {
-      position: "absolute",
-      inset: "-15% 0",
-      background: `radial-gradient(ellipse 60% 62% at 50% 58%, color-mix(in srgb, var(--brand-blue, #5BE0FF) ${glowStrength}%, transparent), transparent 62%)`,
-      pointerEvents: "none"
-    }
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "relative",
-      maxWidth,
-      margin: "0 auto"
-    }
-  }, bolt && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      justifyContent: "center",
-      marginBottom: 28
-    }
-  }, /*#__PURE__*/React.createElement(__ds_scope.Bolt, {
-    size: 32,
-    float: boltFloat,
-    glowAmount: "30px"
-  })), /*#__PURE__*/React.createElement(__ds_scope.SectionHeading, {
-    level: "contact",
-    style: {
-      margin: "0 0 22px",
-      ...(size === "md" ? {
-        fontSize: "clamp(32px,6vw,52px)"
-      } : {})
-    }
-  }, heading), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 18,
-      lineHeight: 1.6,
-      color: "var(--text-secondary, #A7AEB8)",
-      margin: "0 0 36px"
-    }
-  }, body), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 14,
-      justifyContent: "center",
-      alignItems: "center",
-      flexWrap: "wrap"
-    }
-  }, /*#__PURE__*/React.createElement(__ds_scope.Button, {
-    size: "lg",
-    href: ctaHref
-  }, ctaLabel), email && /*#__PURE__*/React.createElement("a", {
-    href: `mailto:${email}`,
-    style: {
-      fontFamily: "var(--font-mono, monospace)",
-      color: "var(--text-primary, #E7EAF0)",
-      fontSize: 15,
-      padding: "16px 8px",
-      textDecoration: "none"
-    }
-  }, email))));
+  const shown = email !== void 0 ? email : ctaHref && ctaHref.startsWith("mailto:") ? ctaHref.slice(7).split("?")[0] : "hello@astrapemotors.com";
+  return /* @__PURE__ */ React.createElement(
+    "section",
+    {
+      id,
+      style: { position: "relative", overflow: "hidden", padding, textAlign: "center", ...style },
+      ...rest
+    },
+    glow && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "am-glow",
+        "data-parallax": parallax ? 0.15 : void 0,
+        style: {
+          position: "absolute",
+          inset: "-15% 0",
+          background: `radial-gradient(ellipse 60% 62% at 50% 58%, color-mix(in srgb, var(--brand-blue, #5BE0FF) ${glowStrength}%, transparent), transparent 62%)`,
+          pointerEvents: "none"
+        }
+      }
+    ),
+    /* @__PURE__ */ React.createElement("div", { style: { position: "relative", maxWidth, margin: "0 auto" } }, bolt && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "center", marginBottom: 28 } }, /* @__PURE__ */ React.createElement(__ds_scope.Bolt, { size: 32, float: boltFloat, glowAmount: "30px" })), /* @__PURE__ */ React.createElement(
+      __ds_scope.SectionHeading,
+      {
+        level: "contact",
+        style: {
+          margin: "0 0 22px",
+          ...size === "md" ? { fontSize: "clamp(32px,6vw,52px)" } : {}
+        }
+      },
+      heading
+    ), /* @__PURE__ */ React.createElement(
+      "p",
+      {
+        style: {
+          fontSize: 18,
+          lineHeight: 1.6,
+          color: "var(--text-secondary, #A7AEB8)",
+          margin: "0 0 36px"
+        }
+      },
+      body
+    ), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 14, justifyContent: "center", alignItems: "center", flexWrap: "wrap" } }, /* @__PURE__ */ React.createElement(__ds_scope.Button, { size: "lg", href: ctaHref }, ctaLabel), shown && /* @__PURE__ */ React.createElement(
+      "a",
+      {
+        href: `mailto:${shown}`,
+        style: {
+          fontFamily: "var(--font-mono, monospace)",
+          color: "var(--text-primary, #E7EAF0)",
+          fontSize: 15,
+          padding: "16px 8px",
+          textDecoration: "none"
+        }
+      },
+      shown
+    )))
+  );
 }
 Object.assign(__ds_scope, { ContactCTA });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/sections/ContactCTA.jsx", error: String((e && e.message) || e) }); }
@@ -2495,6 +2336,7 @@ __ds_ns.Hero = __ds_scope.Hero;
   var ns = window.AstrapMotorsDesignSystem_547f1f;
   var Button = ns.Button, SectionHeading = ns.SectionHeading;
   // ---- ProductMark (components/src/e4/ProductMark.jsx)
+const markSep = { position: "absolute", width: 1, height: 1, margin: -1, padding: 0, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 };
 function ProductMark({ code = "E4", name, style = {}, ...rest }) {
   return /* @__PURE__ */ React.createElement("span", { style: { display: "inline-flex", alignItems: "center", gap: 12, ...style }, ...rest }, /* @__PURE__ */ React.createElement(
     "span",
@@ -2510,7 +2352,7 @@ function ProductMark({ code = "E4", name, style = {}, ...rest }) {
       }
     },
     code
-  ), name ? /* @__PURE__ */ React.createElement(
+  ), name ? /* @__PURE__ */ React.createElement("span", { style: markSep }, " \xB7 ") : null, name ? /* @__PURE__ */ React.createElement(
     "span",
     {
       style: {
@@ -2650,8 +2492,9 @@ function PathStrip({ paths = [], cta, style = {}, ...rest }) {
   );
 }
   ns.PathStrip = PathStrip;
-function Card({ href, children, ...rest }) {
-  return href ? /* @__PURE__ */ React.createElement("a", { href, ...rest }, children) : /* @__PURE__ */ React.createElement("div", { ...rest }, children);
+const featureSep = { position: "absolute", width: 1, height: 1, margin: -1, padding: 0, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 };
+function Card({ href, children, style, ...rest }) {
+  return /* @__PURE__ */ React.createElement("div", { style: href ? { position: "relative", ...style } : style, ...rest }, children);
 }
 function ProductFeature({
   index = "04",
@@ -2676,7 +2519,7 @@ function ProductFeature({
   style = {},
   ...rest
 }) {
-  return /* @__PURE__ */ React.createElement("section", { style: { position: "relative", ...style }, ...rest }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: "var(--fs-mono, 12.5px)", letterSpacing: "var(--ls-mono, .28em)", color: "var(--text-eyebrow, #7D8590)" } }, index ? `${index} \u2014 ` : "", eyebrow), /* @__PURE__ */ React.createElement(ProductMark, { code, name })), /* @__PURE__ */ React.createElement(SectionHeading, { level: "contact", style: { marginTop: 24, maxWidth: 900 } }, titleLead || titleAccent ? /* @__PURE__ */ React.createElement(React.Fragment, null, titleLead, titleLead && titleAccent ? " " : "", titleAccent ? /* @__PURE__ */ React.createElement("span", { className: "am-grad-brand" }, titleAccent) : null) : title), /* @__PURE__ */ React.createElement("p", { style: { margin: "26px 0 0", fontSize: 18, lineHeight: 1.6, color: "var(--text-secondary, #A7AEB8)", maxWidth: 640 } }, body), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 34 } }, /* @__PURE__ */ React.createElement(Button, { href: exploreHref }, exploreLabel), accessHref ? /* @__PURE__ */ React.createElement(Button, { variant: "ghost", href: accessHref }, accessLabel) : null), !compact && cards && cards.length ? /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18, marginTop: 64 } }, cards.map((c, i) => /* @__PURE__ */ React.createElement(Card, { key: i, href: c.href, style: { display: "block", textDecoration: "none", color: "inherit", border: "var(--card-border, 1px solid rgba(255,255,255,.08))", borderRadius: "var(--r-card, 4px)", background: "var(--surface-card, #0C0F14)", padding: 26 } }, /* @__PURE__ */ React.createElement("div", { style: { width: "var(--keybar-w, 30px)", height: "var(--keybar-h, 3px)", background: "var(--text-tertiary, #9AA3AF)", marginBottom: 18 } }), /* @__PURE__ */ React.createElement("div", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: 11, letterSpacing: "0.16em", color: "var(--text-eyebrow, #7D8590)" } }, c.kicker), /* @__PURE__ */ React.createElement("h3", { style: { margin: "8px 0 10px", fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)", fontWeight: 600, fontSize: "var(--fs-card-title, 21px)", color: "var(--text-primary, #E7EAF0)" } }, c.title), /* @__PURE__ */ React.createElement("p", { style: { margin: 0, fontSize: "var(--fs-body-sm, 14.5px)", lineHeight: 1.6, color: "var(--text-tertiary, #9AA3AF)" } }, c.body), c.href ? /* @__PURE__ */ React.createElement("div", { style: { marginTop: 18 } }, /* @__PURE__ */ React.createElement("span", { className: "am-arrow-link" }, c.linkLabel || "Learn more", " ", /* @__PURE__ */ React.createElement("span", { className: "am-arr", "aria-hidden": "true" }, "\u2192"))) : null))) : null, link ? /* @__PURE__ */ React.createElement("div", { style: { marginTop: compact ? 28 : 40 } }, /* @__PURE__ */ React.createElement("a", { className: "am-arrow-link", href: link.href }, link.label, " ", /* @__PURE__ */ React.createElement("span", { className: "am-arr", "aria-hidden": "true" }, "\u2192"))) : null);
+  return /* @__PURE__ */ React.createElement("section", { style: { position: "relative", ...style }, ...rest }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: "var(--fs-mono, 12.5px)", letterSpacing: "var(--ls-mono, .28em)", color: "var(--text-eyebrow, #7D8590)" } }, index ? `${index} \u2014 ` : "", eyebrow), /* @__PURE__ */ React.createElement("span", { style: featureSep }, " \xB7 "), /* @__PURE__ */ React.createElement(ProductMark, { code, name })), /* @__PURE__ */ React.createElement(SectionHeading, { level: "contact", style: { marginTop: 24, maxWidth: 900 } }, titleLead || titleAccent ? /* @__PURE__ */ React.createElement(React.Fragment, null, titleLead, titleLead && titleAccent ? " " : "", titleAccent ? /* @__PURE__ */ React.createElement("span", { className: "am-grad-brand" }, titleAccent) : null) : title), /* @__PURE__ */ React.createElement("p", { style: { margin: "26px 0 0", fontSize: 18, lineHeight: 1.6, color: "var(--text-secondary, #A7AEB8)", maxWidth: 640 } }, body), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 14, marginTop: 34 } }, /* @__PURE__ */ React.createElement(Button, { href: exploreHref }, exploreLabel), accessHref ? /* @__PURE__ */ React.createElement(Button, { variant: "ghost", href: accessHref }, accessLabel) : null), !compact && cards && cards.length ? /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18, marginTop: 64 } }, cards.map((c, i) => /* @__PURE__ */ React.createElement(Card, { key: i, href: c.href, style: { display: "block", textDecoration: "none", color: "inherit", border: "var(--card-border, 1px solid rgba(255,255,255,.08))", borderRadius: "var(--r-card, 4px)", background: "var(--surface-card, #0C0F14)", padding: 26 } }, /* @__PURE__ */ React.createElement("div", { style: { width: "var(--keybar-w, 30px)", height: "var(--keybar-h, 3px)", background: "var(--text-tertiary, #9AA3AF)", marginBottom: 18 } }), /* @__PURE__ */ React.createElement("div", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: 11, letterSpacing: "0.16em", color: "var(--text-eyebrow, #7D8590)" } }, c.kicker), /* @__PURE__ */ React.createElement("h3", { style: { margin: "8px 0 10px", fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)", fontWeight: 600, fontSize: "var(--fs-card-title, 21px)", color: "var(--text-primary, #E7EAF0)" } }, c.href ? /* @__PURE__ */ React.createElement("a", { href: c.href, className: "am-stretch" }, c.title) : c.title), /* @__PURE__ */ React.createElement("p", { style: { margin: 0, fontSize: "var(--fs-body-sm, 14.5px)", lineHeight: 1.6, color: "var(--text-tertiary, #9AA3AF)" } }, c.body), c.href ? /* @__PURE__ */ React.createElement("div", { style: { marginTop: 18 } }, /* @__PURE__ */ React.createElement("span", { className: "am-arrow-link", "aria-hidden": "true" }, c.linkLabel || "Learn more", " ", /* @__PURE__ */ React.createElement("span", { className: "am-arr", "aria-hidden": "true" }, "\u2192"))) : null))) : null, link ? /* @__PURE__ */ React.createElement("div", { style: { marginTop: compact ? 28 : 40 } }, /* @__PURE__ */ React.createElement("a", { className: "am-arrow-link", href: link.href }, link.label, " ", /* @__PURE__ */ React.createElement("span", { className: "am-arr", "aria-hidden": "true" }, "\u2192"))) : null);
 }
   ns.ProductFeature = ProductFeature;
 function PanelHull({ height = 360, stations = 9, highlight = 4, labels = true, style = {}, ...rest }) {
@@ -2780,3 +2623,29 @@ function FamilyMap({ here = "", height = 300, designerHref, e4Href, investigator
 }
   ns.FamilyMap = FamilyMap;
 })();
+
+})((function () {
+  // React is looked up when an element is made, not when the bundle loads: the page
+  // may run this file before React has arrived.
+  var ROW = /^(inline-)?(flex|grid)$/;
+  var isNode = function (k) { return k != null && typeof k === "object"; };
+  function space(kids) {
+    var out = [], prevNode = false;
+    for (var i = 0; i < kids.length; i++) {
+      var k = Array.isArray(kids[i]) ? space(kids[i]) : kids[i];
+      if (k == null || k === false || k === true || k === "") { out.push(k); continue; }
+      var node = isNode(k);
+      if (node && prevNode) out.push(" ");
+      out.push(k); prevNode = node;
+    }
+    return out;
+  }
+  function createElement(type, props) {
+    var R = window.React;
+    var kids = Array.prototype.slice.call(arguments, 2);
+    var d = typeof type === "string" && props && props.style && props.style.display;
+    if (d && ROW.test(d) && (kids.length > 1 || Array.isArray(kids[0]))) kids = space(kids);
+    return R.createElement.apply(R, [type, props].concat(kids));
+  }
+  return new Proxy({}, { get: function (_, k) { return k === "createElement" ? createElement : window.React[k]; } });
+})());
