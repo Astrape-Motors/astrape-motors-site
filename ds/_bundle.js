@@ -2401,9 +2401,7 @@ function SpecBlock({ items = [], footer, style = {}, ...rest }) {
   );
 }
   ns.SpecBlock = SpecBlock;
-
-  // ---- StudyCard (components/src/e4/StudyCard.jsx)
-function StudyCard({ source, title, finding, href, linkLabel = "Read the study", style = {}, ...rest }) {
+function StudyCard({ source, title, finding, href, linkLabel = "Read the study", image, imageW, imageH, imageAlt = "", imagePos = "50% 0%", style = {}, ...rest }) {
   const card = /* @__PURE__ */ React.createElement(
     "div",
     {
@@ -2417,6 +2415,18 @@ function StudyCard({ source, title, finding, href, linkLabel = "Read the study",
         ...style
       }
     },
+    image ? /* @__PURE__ */ React.createElement("div", { style: { margin: "-26px -26px 22px", borderBottom: "1px solid var(--line, rgba(255,255,255,.07))", background: "#eef2f5", borderRadius: "6px 6px 0 0", overflow: "hidden" } }, /* @__PURE__ */ React.createElement(
+      "img",
+      {
+        src: image,
+        width: imageW,
+        height: imageH,
+        alt: imageAlt,
+        loading: "lazy",
+        decoding: "async",
+        style: { display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", objectPosition: imagePos }
+      }
+    )) : null,
     /* @__PURE__ */ React.createElement("div", { style: { fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)", fontSize: 11, letterSpacing: "0.16em", color: "var(--text-mono-muted, #5D6470)", paddingRight: href ? 34 : 0 } }, source),
     /* @__PURE__ */ React.createElement("h3", { style: { margin: "10px 0", fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)", fontWeight: 600, fontSize: 21, lineHeight: 1.2, color: "var(--text-primary, #E7EAF0)" } }, title),
     /* @__PURE__ */ React.createElement("p", { style: { margin: 0, fontSize: "var(--fs-body-sm, 14.5px)", lineHeight: 1.6, color: "var(--text-tertiary, #9AA3AF)" } }, finding),
@@ -2622,6 +2632,577 @@ function FamilyMap({ here = "", height = 300, designerHref, e4Href, investigator
   );
 }
   ns.FamilyMap = FamilyMap;
+const HB_VS = "attribute vec2 p;varying vec2 uv;void main(){uv=vec2((p.x+1.)*.5,1.-(p.y+1.)*.5);gl_Position=vec4(p,0.,1.);}";
+const HB_FS = `#extension GL_OES_standard_derivatives : enable
+precision highp float;
+varying vec2 uv;
+uniform sampler2D uSec, uAsm, uHull, uMF, uMA;
+uniform float uS, uLine, uOverlay;
+float dec(vec4 m){ float v = floor(m.r*255.+.5)*256. + floor(m.g*255.+.5); return v > 65000.5 ? 99. : v/65000.*12.; }
+void main(){
+  float tF = dec(texture2D(uMF, uv)), tA = dec(texture2D(uMA, uv));
+  vec4 c;
+  float tl;
+  if (uOverlay > .5) {
+    c = vec4(0.);
+    tl = tF <= 5.001 ? tF : (tA <= 5.001 ? tA : 99.);
+  } else {
+    c = texture2D(uSec, uv);
+    if (tA <= uS && tF > uS) c = texture2D(uAsm, uv);
+    if (tF <= uS) c = texture2D(uHull, uv);
+    tl = tF;
+  }
+  if (tl < 50. && uLine > 0.) {
+    float w = fwidth(tl);
+    if (w < .08) {
+      float d = abs(tl - uS) / max(w, 1e-4);
+      float a = (1. - smoothstep(.55, 1.7, d)) * uLine;
+      float trail = uOverlay > .5 ? (1. - smoothstep(0., .45, uS - tl)) * step(tl, uS) * .10 * uLine : 0.;
+      c = mix(c, vec4(.36, .86, 1., 1.), clamp(a * .92 + trail, 0., 1.));
+    }
+  }
+  gl_FragColor = vec4(c.rgb * c.a, c.a);
+}`;
+function hbReducedMotion() {
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {
+    return false;
+  }
+}
+function hbLoad(src) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.decoding = "async";
+    im.onload = () => res(im);
+    im.onerror = rej;
+    im.src = src;
+  });
+}
+function hbGL(canvas, imgs, overlay) {
+  const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
+  if (!gl || !gl.getExtension("OES_standard_derivatives")) return null;
+  const sh = (t, s) => {
+    const o = gl.createShader(t);
+    gl.shaderSource(o, s);
+    gl.compileShader(o);
+    return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null;
+  };
+  const vs = sh(gl.VERTEX_SHADER, HB_VS), fs = sh(gl.FRAGMENT_SHADER, HB_FS);
+  if (!vs || !fs) return null;
+  const pr = gl.createProgram();
+  gl.attachShader(pr, vs);
+  gl.attachShader(pr, fs);
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  const names = ["uSec", "uAsm", "uHull", "uMF", "uMA"];
+  names.forEach((n, i) => {
+    const t = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + i);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    const nearest = n === "uMF" || n === "uMA";
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, nearest ? gl.NEAREST : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, nearest ? gl.NEAREST : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgs[n] || imgs.uMF);
+    gl.uniform1i(gl.getUniformLocation(pr, n), i);
+  });
+  const uS = gl.getUniformLocation(pr, "uS"), uLine = gl.getUniformLocation(pr, "uLine");
+  gl.uniform1f(gl.getUniformLocation(pr, "uOverlay"), overlay ? 1 : 0);
+  return {
+    draw(s, line) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uS, s);
+      gl.uniform1f(uLine, line);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    },
+    lost() {
+      return gl.isContextLost();
+    }
+  };
+}
+function hbSet(canvas, base) {
+  const big = (canvas.clientWidth || 0) * Math.min(window.devicePixelRatio || 1, 2) > 1700;
+  return big ? "2400" : "1600";
+}
+const HB_EASE = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+function hbState(p) {
+  if (p < 0.1) return { s: 0, stage: 0 };
+  if (p < 0.4) return { s: 5 * HB_EASE((p - 0.1) / 0.3), stage: 1 };
+  if (p < 0.5) return { s: 5, stage: 1 };
+  if (p < 0.78) return { s: 5 + 7 * HB_EASE((p - 0.5) / 0.28), stage: 2 };
+  return { s: 12, stage: 3 };
+}
+const HB_MONO = "var(--font-mono, ui-monospace, monospace)";
+function HullBuild({ mode = "sequence", base = "", alt = "", stages = [], note = "" }) {
+  const R = React;
+  const wrap = R.useRef(null), canvas = R.useRef(null), img = R.useRef(null);
+  const [motion, setMotion] = R.useState(true);
+  const [stage, setStage] = R.useState(0);
+  const [glOn, setGlOn] = R.useState(false);
+  R.useEffect(() => {
+    if (hbReducedMotion()) setMotion(false);
+  }, []);
+  R.useEffect(() => {
+    if (mode !== "hero" || !motion) return;
+    const c = canvas.current;
+    if (!c) return;
+    if (window.matchMedia && window.matchMedia("(max-width: 700px)").matches) return;
+    let dead = false, raf = 0;
+    const set = hbSet(c, base);
+    Promise.all([hbLoad(`${base}map-front-${set}.webp`), hbLoad(`${base}map-aft-${set}.webp`)]).then(([mf, ma]) => {
+      if (dead) return;
+      const v = hbGL(c, { uMF: mf, uMA: ma }, true);
+      if (!v) return;
+      const t0 = performance.now() + 250, dur = 2100;
+      const tick = (now) => {
+        if (dead) return;
+        const k = Math.min(1, Math.max(0, (now - t0) / dur));
+        const s = 5.15 * HB_EASE(k);
+        const line = k <= 0 ? 0 : k < 0.85 ? 1 : 1 - (k - 0.85) / 0.15;
+        v.draw(s, line);
+        if (k < 1) raf = requestAnimationFrame(tick);
+        else v.draw(0, 0);
+      };
+      raf = requestAnimationFrame(tick);
+    }).catch(() => {
+    });
+    return () => {
+      dead = true;
+      cancelAnimationFrame(raf);
+    };
+  }, [mode, motion, base]);
+  R.useEffect(() => {
+    if (mode !== "sequence" || !motion) return;
+    const w = wrap.current, c = canvas.current;
+    if (!w || !c) return;
+    let dead = false, view = null, raf = 0, last = -1, lastStage = -1, started = false;
+    const progress = () => {
+      const r = w.getBoundingClientRect(), vh = window.innerHeight;
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    };
+    const frame = () => {
+      raf = 0;
+      if (dead) return;
+      const { s, stage: st2 } = hbState(progress());
+      if (st2 !== lastStage) {
+        lastStage = st2;
+        setStage(st2);
+      }
+      if (view && Math.abs(s - last) > 1e-4) {
+        const line = s <= 1e-3 || s >= 11.999 ? 0 : Math.min(1, s / 0.25, (12 - s) / 0.25);
+        view.draw(s, line);
+        last = s;
+      }
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    const start = () => {
+      if (started) return;
+      started = true;
+      const set = hbSet(c, base);
+      Promise.all(["sections", "assembly", "hull", "map-front", "map-aft"].map((n) => hbLoad(`${base}${n}-${set}.webp`))).then(([sec, asm, hull, mf, ma]) => {
+        if (dead) return;
+        view = hbGL(c, { uSec: sec, uAsm: asm, uHull: hull, uMF: mf, uMA: ma }, false);
+        if (!view) {
+          if (!window.__dcPrerender) setMotion(false);
+          return;
+        }
+        last = -1;
+        frame();
+        setGlOn(true);
+      }).catch(() => {
+        if (!window.__dcPrerender) setMotion(false);
+      });
+    };
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) start();
+    }, { rootMargin: "150% 0px" });
+    io.observe(w);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", () => {
+      last = -1;
+      kick();
+    }, { passive: true });
+    kick();
+    return () => {
+      dead = true;
+      io.disconnect();
+      window.removeEventListener("scroll", kick);
+      cancelAnimationFrame(raf);
+    };
+  }, [mode, motion, base]);
+  const figNote = note ? /* @__PURE__ */ React.createElement("div", { style: { fontFamily: HB_MONO, fontSize: 11, letterSpacing: ".14em", color: "var(--text-mono-muted)", marginTop: 14, lineHeight: 1.7 } }, note) : null;
+  if (mode === "hero") {
+    return /* @__PURE__ */ React.createElement("figure", { style: { margin: 0, position: "relative" } }, /* @__PURE__ */ React.createElement("picture", null, /* @__PURE__ */ React.createElement("source", { media: "(max-width: 700px)", srcSet: `${base}portrait-1200.webp`, width: "1200", height: "1573" }), /* @__PURE__ */ React.createElement(
+      "img",
+      {
+        ref: img,
+        src: `${base}assembly-2400.webp`,
+        srcSet: `${base}assembly-1600.webp 1600w, ${base}assembly-2400.webp 2400w`,
+        sizes: "(max-width: 1500px) 100vw, 1500px",
+        width: "2400",
+        height: "1350",
+        alt,
+        fetchpriority: "high",
+        decoding: "async",
+        style: { display: "block", width: "100%", height: "auto" }
+      }
+    )), /* @__PURE__ */ React.createElement("canvas", { ref: canvas, "aria-hidden": "true", style: { position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" } }), figNote);
+  }
+  const st = stages.length ? stages : [{ title: "", body: "" }];
+  const stillCaps = [["01", "sections"], ["02", "assembly"], ["03", "hull"], ["04", "detail"]];
+  if (!motion) {
+    return /* @__PURE__ */ React.createElement("figure", { style: { margin: "0 auto", padding: "0 8vw", maxWidth: 1180, boxSizing: "content-box" }, "aria-label": alt }, /* @__PURE__ */ React.createElement(
+      "img",
+      {
+        src: `${base}hull-2400.webp`,
+        srcSet: `${base}hull-1600.webp 1600w, ${base}hull-2400.webp 2400w`,
+        sizes: "(max-width: 1500px) 100vw, 1500px",
+        width: "2400",
+        height: "1350",
+        alt,
+        loading: "lazy",
+        decoding: "async",
+        style: { display: "block", width: "100%", height: "auto" }
+      }
+    ), /* @__PURE__ */ React.createElement("div", { className: "hb-steps", style: { display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 22, marginTop: 28 } }, st.map((x, i) => /* @__PURE__ */ React.createElement("div", { key: i, style: { borderTop: "1px solid var(--line-strong)", paddingTop: 16, minWidth: 0 } }, i < 4 ? /* @__PURE__ */ React.createElement(
+      "img",
+      {
+        src: `${base}${stillCaps[i][1]}-1600.webp`,
+        width: "1600",
+        height: i === 3 ? 1200 : 900,
+        alt: "",
+        loading: "lazy",
+        decoding: "async",
+        style: { display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "contain", marginBottom: 12 }
+      }
+    ) : null, /* @__PURE__ */ React.createElement("div", { style: { fontFamily: HB_MONO, fontSize: 11, letterSpacing: ".16em", color: "var(--accent)" } }, `0${i + 1}`), /* @__PURE__ */ React.createElement("div", { style: { fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 19, lineHeight: 1.25, margin: "8px 0 6px" } }, x.title), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 14.5, lineHeight: 1.6, color: "var(--text-quaternary)" } }, x.body)))), figNote);
+  }
+  return /* @__PURE__ */ React.createElement("div", { ref: wrap, className: "hb-seq", style: { position: "relative", height: "300vh" } }, /* @__PURE__ */ React.createElement("div", { style: { position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", gap: "clamp(14px, 3vh, 30px)", padding: "0 8vw", boxSizing: "border-box" } }, /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      className: "hb-frame",
+      role: "img",
+      "aria-label": alt,
+      style: { position: "relative", width: "100%", maxWidth: "min(1400px, calc((100vh - 230px) * 16 / 9))", aspectRatio: "16 / 9", margin: "0 auto" }
+    },
+    /* @__PURE__ */ React.createElement(
+      "img",
+      {
+        src: `${base}sections-1600.webp`,
+        width: "1600",
+        height: "900",
+        alt: "",
+        decoding: "async",
+        loading: "lazy",
+        style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: glOn ? 0 : 1 }
+      }
+    ),
+    /* @__PURE__ */ React.createElement("canvas", { ref: canvas, "aria-hidden": "true", style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: glOn ? 1 : 0 } })
+  ), /* @__PURE__ */ React.createElement("ol", { className: "hb-stages", style: { listStyle: "none", margin: "0 auto", padding: 0, width: "100%", maxWidth: 1180, display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 22 } }, st.map((x, i) => /* @__PURE__ */ React.createElement(
+    "li",
+    {
+      key: i,
+      "aria-current": i === stage ? "step" : void 0,
+      "data-on": i === stage ? "1" : "0",
+      style: {
+        borderTop: `1px solid ${i === stage ? "var(--accent)" : "var(--line-strong)"}`,
+        paddingTop: 14,
+        minWidth: 0,
+        opacity: i === stage ? 1 : 0.38,
+        transition: "opacity .35s ease, border-color .35s ease"
+      }
+    },
+    /* @__PURE__ */ React.createElement("div", { style: { fontFamily: HB_MONO, fontSize: 11, letterSpacing: ".16em", color: i === stage ? "var(--accent)" : "var(--text-mono-muted)" } }, `0${i + 1}`),
+    /* @__PURE__ */ React.createElement("div", { style: { fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 18, lineHeight: 1.25, margin: "6px 0 4px" } }, x.title),
+    /* @__PURE__ */ React.createElement("div", { className: "hb-body", style: { fontSize: 14, lineHeight: 1.55, color: "var(--text-quaternary)" } }, x.body)
+  ))), note ? /* @__PURE__ */ React.createElement("div", { style: { fontFamily: HB_MONO, fontSize: 10.5, letterSpacing: ".14em", color: "var(--text-mono-muted)", textAlign: "center" } }, note) : null));
+}
+  ns.HullBuild = HullBuild;
+const SH_MONO = "var(--font-mono, ui-monospace, monospace)";
+const SH_FRAME = {
+  display: "block",
+  width: "100%",
+  padding: 0,
+  margin: 0,
+  border: "1px solid rgba(214,232,246,.14)",
+  borderRadius: 10,
+  background: "#eef2f5",
+  overflow: "hidden",
+  cursor: "zoom-in",
+  font: "inherit",
+  color: "inherit",
+  boxShadow: "0 28px 70px -34px rgba(0,0,0,.75)"
+};
+const SH_GLOW = "0 0 0 1px rgba(91,224,255,.10), 0 40px 140px -40px rgba(91,224,255,.30), 0 28px 70px -34px rgba(0,0,0,.75)";
+function shNum(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+function shParse(v) {
+  if (typeof v !== "string") return v;
+  try {
+    return JSON.parse(v);
+  } catch (e) {
+    return null;
+  }
+}
+let shBox = null;
+function shLightbox() {
+  if (shBox) return shBox;
+  const d = document, el = d.createElement("div");
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-modal", "true");
+  el.setAttribute("aria-label", "Enlarged screenshot");
+  el.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:rgba(5,7,10,.94);color:#e7eaf0;font-family:var(--font-body,system-ui,sans-serif);";
+  el.innerHTML = '<div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);"><div data-r="count" style="font-family:' + SH_MONO + ';font-size:12px;letter-spacing:.14em;color:#8ea1b3;min-width:64px;"></div><div data-r="title" style="flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div><button data-r="zoom" type="button" style="all:unset;cursor:pointer;font-family:' + SH_MONO + ';font-size:12px;letter-spacing:.12em;padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;">ACTUAL PIXELS</button><button data-r="prev" type="button" aria-label="Previous screenshot" style="all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:999px;">\u2190</button><button data-r="next" type="button" aria-label="Next screenshot" style="all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:999px;">\u2192</button><button data-r="close" type="button" aria-label="Close" style="all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:999px;">\u2715</button></div><div data-r="stage" style="flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:18px;touch-action:pan-x pan-y pinch-zoom;"><img data-r="img" alt="" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;background:#eef2f5;"></div><div data-r="cap" style="padding:12px 18px 18px;font-size:14px;line-height:1.55;color:#a9b4c0;max-width:980px;"></div>';
+  d.body.appendChild(el);
+  const q = (r) => el.querySelector('[data-r="' + r + '"]');
+  const st = { list: [], i: 0, last: null, actual: false };
+  const show = () => {
+    const b = st.list[st.i];
+    if (!b) return;
+    const img = q("img");
+    img.src = b.dataset.shotFull;
+    img.alt = b.dataset.shotAlt || "";
+    img.width = shNum(b.dataset.shotW);
+    img.height = shNum(b.dataset.shotH);
+    q("title").textContent = b.dataset.shotTitle || "";
+    q("cap").textContent = b.dataset.shotCaption || "";
+    q("count").textContent = st.list.length > 1 ? st.i + 1 + " / " + st.list.length : "";
+    q("prev").style.visibility = q("next").style.visibility = st.list.length > 1 ? "visible" : "hidden";
+    setActual(false);
+  };
+  const setActual = (on) => {
+    st.actual = on;
+    const img = q("img");
+    img.style.maxWidth = on ? "none" : "100%";
+    img.style.maxHeight = on ? "none" : "100%";
+    q("stage").style.placeItems = on ? "start" : "center";
+    q("zoom").textContent = on ? "FIT TO SCREEN" : "ACTUAL PIXELS";
+  };
+  const close = () => {
+    el.style.display = "none";
+    d.documentElement.style.overflow = st.overflow || "";
+    d.removeEventListener("keydown", key, true);
+    if (st.last && st.last.focus) st.last.focus();
+  };
+  const step = (k) => {
+    if (st.list.length > 1) {
+      st.i = (st.i + k + st.list.length) % st.list.length;
+      show();
+    }
+  };
+  const key = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      step(1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      step(-1);
+    } else if (e.key === "Tab") {
+      const f = [...el.querySelectorAll("button")].filter((b) => b.style.visibility !== "hidden");
+      const i = f.indexOf(d.activeElement);
+      if (e.shiftKey && i <= 0) {
+        e.preventDefault();
+        f[f.length - 1].focus();
+      } else if (!e.shiftKey && i === f.length - 1) {
+        e.preventDefault();
+        f[0].focus();
+      }
+    }
+  };
+  q("close").onclick = close;
+  q("prev").onclick = () => step(-1);
+  q("next").onclick = () => step(1);
+  q("zoom").onclick = () => setActual(!st.actual);
+  q("stage").onclick = (e) => {
+    if (e.target === q("stage")) close();
+  };
+  shBox = {
+    open(btn) {
+      st.list = [...d.querySelectorAll("[data-shot-full]")].filter((b) => b.checkVisibility ? b.checkVisibility({ visibilityProperty: true }) : b.offsetParent !== null);
+      st.i = Math.max(0, st.list.indexOf(btn));
+      st.last = btn;
+      st.overflow = d.documentElement.style.overflow;
+      d.documentElement.style.overflow = "hidden";
+      el.style.display = "flex";
+      show();
+      d.addEventListener("keydown", key, true);
+      q("close").focus();
+    }
+  };
+  return shBox;
+}
+function Shot({
+  base = "",
+  file,
+  src: srcProp,
+  w,
+  h,
+  alt = "",
+  title = "",
+  caption = "",
+  kind = "",
+  crop,
+  mobile,
+  glow = false,
+  priority = false,
+  sizes = "(max-width: 1240px) 92vw, 1180px",
+  bare = false,
+  maxH,
+  style = {}
+}) {
+  const src = file || srcProp;
+  const W = shNum(w), H = shNum(h);
+  const c = shParse(crop), m = shParse(mobile);
+  const shown = c && c.src ? { src: c.src, w: shNum(c.w), h: shNum(c.h) } : { src, w: W, h: H };
+  const full = `${base}${src}.webp`;
+  const set = (s) => [s.w > 800 ? `${base}${s.src}-800.webp 800w` : null, s.w > 1400 ? `${base}${s.src}-1400.webp 1400w` : null, `${base}${s.src}.webp ${s.w}w`].filter(Boolean).join(", ");
+  const fit = maxH ? { maxHeight: maxH, objectFit: "contain", background: "#eef2f5" } : {};
+  const g = glow === true || glow === "true";
+  const p = priority === true || priority === "true";
+  return /* @__PURE__ */ React.createElement("figure", { "data-shot": "", style: { margin: 0, minWidth: 0, ...style } }, /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      type: "button",
+      "data-shot-full": full,
+      "data-shot-w": W,
+      "data-shot-h": H,
+      "data-shot-title": title,
+      "data-shot-caption": caption,
+      "data-shot-alt": alt,
+      "aria-label": `Enlarge: ${title || alt}`,
+      onClick: (e) => shLightbox().open(e.currentTarget),
+      style: { ...SH_FRAME, boxShadow: g ? SH_GLOW : SH_FRAME.boxShadow }
+    },
+    /* @__PURE__ */ React.createElement("picture", null, m && m.src ? /* @__PURE__ */ React.createElement("source", { media: "(max-width: 700px)", srcSet: `${base}${m.src}.webp`, width: shNum(m.w), height: shNum(m.h) }) : null, /* @__PURE__ */ React.createElement(
+      "img",
+      {
+        src: `${base}${shown.src}${shown.w > 1400 ? "-1400" : ""}.webp`,
+        srcSet: set(shown),
+        sizes,
+        width: shown.w,
+        height: shown.h,
+        alt,
+        loading: p ? "eager" : "lazy",
+        decoding: "async",
+        fetchpriority: p ? "high" : void 0,
+        style: { display: "block", width: "100%", height: "auto", ...fit }
+      }
+    ))
+  ), bare ? null : /* @__PURE__ */ React.createElement("figcaption", { style: { marginTop: 14, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 12px" } }, kind ? /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SH_MONO, fontSize: 10.5, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--text-mono-muted)" } }, kind) : null, title ? /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15.5, color: "var(--text-primary)" } }, title) : null, caption ? /* @__PURE__ */ React.createElement("span", { style: { fontSize: 14, lineHeight: 1.55, color: "var(--text-quaternary)", flexBasis: "100%" } }, caption) : null));
+}
+function ShotSwitch({ base = "", items = [], label = "View", note = "", glow = false, priority = false, sizes }) {
+  const R = React;
+  const list = shParse(items) || [];
+  const [on, setOn] = R.useState(0);
+  const tabs = R.useRef([]);
+  const key = (e, i) => {
+    const n = list.length;
+    let j = null;
+    if (e.key === "ArrowRight") j = (i + 1) % n;
+    else if (e.key === "ArrowLeft") j = (i - 1 + n) % n;
+    else if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = n - 1;
+    if (j !== null) {
+      e.preventDefault();
+      setOn(j);
+      tabs.current[j] && tabs.current[j].focus();
+    }
+  };
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { role: "tablist", "aria-label": label, style: { display: "inline-flex", gap: 4, padding: 4, marginBottom: 18, border: "1px solid var(--line-strong)", borderRadius: 999, background: "var(--surface-card)" } }, list.map((x, i) => /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      key: i,
+      ref: (el) => tabs.current[i] = el,
+      type: "button",
+      role: "tab",
+      "aria-selected": i === on,
+      tabIndex: i === on ? 0 : -1,
+      onClick: () => setOn(i),
+      onKeyDown: (e) => key(e, i),
+      style: {
+        all: "unset",
+        cursor: "pointer",
+        padding: "9px 16px",
+        borderRadius: 999,
+        fontSize: 14,
+        fontWeight: 600,
+        background: i === on ? "var(--accent)" : "transparent",
+        color: i === on ? "var(--on-accent, #06222B)" : "var(--text-secondary)"
+      }
+    },
+    x.label
+  ))), list.map((x, i) => /* @__PURE__ */ React.createElement("div", { key: i, role: "tabpanel", hidden: i !== on, "aria-label": x.label }, /* @__PURE__ */ React.createElement(Shot, { base, ...x, glow, priority: priority && i === 0, sizes }))), note ? /* @__PURE__ */ React.createElement("p", { style: { margin: "16px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--text-quaternary)", maxWidth: 820 } }, note) : null);
+}
+function FeatureExplorer({ base = "", items = [], label = "What E4 covers" }) {
+  const R = React;
+  const list = shParse(items) || [];
+  const [on, setOn] = R.useState(0);
+  const tabs = R.useRef([]);
+  const key = (e, i) => {
+    const n = list.length;
+    let j = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") j = (i + 1) % n;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") j = (i - 1 + n) % n;
+    if (j !== null) {
+      e.preventDefault();
+      setOn(j);
+      tabs.current[j] && tabs.current[j].focus();
+    }
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "fx", style: { display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: 32, alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { role: "tablist", "aria-orientation": "vertical", "aria-label": label, className: "fx-tabs", style: { display: "flex", flexDirection: "column", borderTop: "1px solid var(--line-strong)" } }, list.map((x, i) => /* @__PURE__ */ React.createElement(
+    "button",
+    {
+      key: i,
+      ref: (el) => tabs.current[i] = el,
+      type: "button",
+      role: "tab",
+      "aria-selected": i === on,
+      tabIndex: i === on ? 0 : -1,
+      onClick: () => setOn(i),
+      onKeyDown: (e) => key(e, i),
+      style: {
+        all: "unset",
+        cursor: "pointer",
+        display: "block",
+        padding: "16px 14px 16px 16px",
+        borderBottom: "1px solid var(--line-strong)",
+        borderLeft: `2px solid ${i === on ? "var(--accent)" : "transparent"}`,
+        background: i === on ? "var(--surface-card)" : "transparent"
+      }
+    },
+    /* @__PURE__ */ React.createElement("span", { style: { display: "block", fontFamily: SH_MONO, fontSize: 11, letterSpacing: ".14em", color: i === on ? "var(--accent)" : "var(--text-mono-muted)" } }, `A${i + 1}`),
+    /* @__PURE__ */ React.createElement("span", { style: { display: "block", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 17, marginTop: 4, color: i === on ? "var(--text-primary)" : "var(--text-secondary)" } }, x.title)
+  ))), /* @__PURE__ */ React.createElement("div", { style: { minWidth: 0 } }, list.map((x, i) => /* @__PURE__ */ React.createElement("div", { key: i, role: "tabpanel", hidden: i !== on, "aria-label": x.title }, /* @__PURE__ */ React.createElement("p", { style: { margin: "0 0 20px", fontSize: 17, lineHeight: 1.6, color: "var(--text-secondary)", maxWidth: 720 } }, x.body), /* @__PURE__ */ React.createElement(Shot, { base, ...x.shot, sizes: "(max-width: 860px) 92vw, 760px", maxH: "620px" })))));
+}
+  ns.Shot = Shot;
+  ns.ShotSwitch = ShotSwitch;
+  ns.FeatureExplorer = FeatureExplorer;
 })();
 
 })((function () {
