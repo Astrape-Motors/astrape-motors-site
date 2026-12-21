@@ -21,6 +21,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="../ds/support.js?v=20261220"></script>
+<link data-dc-helmet-copy rel="stylesheet" href="../ds/styles.css?v=20261220">
+<style data-dc-helmet-copy>
+  #benchDisc, #benchSteps, #benchAsk { min-width: 0; }
+  @media (max-width: 900px) {
+    #benchDisc { grid-template-columns: 1fr 1fr !important; }
+    #benchSteps { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 560px) {
+    #benchDisc { grid-template-columns: 1fr !important; }
+    #benchAsk { grid-template-columns: 1fr !important; }
+  }
+</style>
 </head>
 <body>
 <div id="dc-prerender"><div class="sc-host" data-sc-name="Root"><div style="width: 100%; overflow-x: hidden; background: rgb(10, 9, 7); color: rgb(231, 234, 240); font-family: &quot;IBM Plex Sans&quot;, system-ui, sans-serif;">
@@ -175,7 +187,7 @@
   </div>
 
   <div class="sc-host-x" style="display: contents;"><footer style="padding: 54px 8vw; border-top: 1px solid var(--line); background: var(--bg-footer);"><div style="max-width: 1180px; margin: 0px auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap;"><div><a href="/" aria-label="Astrapē Motors — home" style="display: inline-flex; text-decoration: none;"><span style="display: inline-flex; align-items: center; gap: 13px;"><span aria-hidden="true" style="display: inline-block; width: 16px; height: 23px; background: var(--accent, #5BE0FF); clip-path: polygon(52% 0px, 100% 0px, 48% 44%, 84% 44%, 16% 100%, 46% 52%, 4% 52%); box-shadow: none; animation: auto ease 0s 1 normal none running none;"></span> <span style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: 14px; letter-spacing: var(--ls-wordmark, 0.2em); color: var(--text-primary, #E7EAF0); white-space: nowrap; text-transform: uppercase;">Astrap<span style="color: var(--accent, #5BE0FF); text-shadow: none;">ē</span> <span style="opacity: 0.45; font-weight: 500;">Motors</span></span></span></a><p style="font-family: var(--font-mono); font-size: 12px; color: var(--text-mono-muted); line-height: 1.7; margin: 14px 0px 0px;">Systems engineering · making things move<br>Electric motors &amp; software · land, sea &amp; lab</p><div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--text-tertiary);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--brand-blue, #5BE0FF); display: inline-block; flex: 0 0 auto;"></span>Athens, Ohio · Southeast Ohio &amp; Appalachia</div></div> <div style="display: flex; gap: 56px; flex-wrap: wrap;"><div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-mono-muted); letter-spacing: 0.16em; margin-bottom: 4px;">EXPLORE</span> <a href="/capabilities/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Capabilities</a> <a href="/#sectors" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Sectors</a> <a href="/#process" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Process</a> <a href="/engagements/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Engagements</a> <a href="/about/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">About</a></div> <div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-mono-muted); letter-spacing: 0.16em; margin-bottom: 4px;">EURYBIA</span> <a href="https://eurybia.astrapemotors.com/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">The Eurybia family</a> <a href="https://designer.astrapemotors.com/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Designer</a> <a href="https://e4.astrapemotors.com/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">E4 workbench</a></div> <div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-mono-muted); letter-spacing: 0.16em; margin-bottom: 4px;">CONTACT</span> <a href="mailto:hello@astrapemotors.com" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">hello@astrapemotors.com</a> <a href="mailto:projects@astrapemotors.com" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">projects@astrapemotors.com</a> <a href="/bench/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Join the bench</a></div></div></div><div style="max-width: 1180px; margin: 40px auto 0px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;"><span style="text-transform: uppercase;">© 2026 Astrapē Motors</span> <span>Athens, Ohio</span> <span>astrapemotors.com</span></div></footer></div></div></div></div><!--/dc-prerender-->
-<x-dc hidden>
+<template id="dc-src"><x-dc hidden>
 <!-- @template name="Join the bench" description="Recruiting / partner-network page for licensed PEs. Astrapē brings PEs onto projects that need stamped, discipline-specific depth — controls, naval, ISE, ag, mechanical, electrical, structural, any of them. Hero, disciplines grid, how it works, what we ask, apply." -->
 <helmet>
 <link rel="stylesheet" href="../ds/styles.css?v=20261220">
@@ -347,7 +359,8 @@
   <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.SiteFooter" location-line="Athens, Ohio · Southeast Ohio &amp; Appalachia" home-href="/" hint-size="100%,260px"></x-import>
 
 </div>
-</x-dc>
+</x-dc></template>
+<script id="dc-src-unwrap">(function(){var t=document.getElementById("dc-src");if(t)t.replaceWith(t.content)})();</script>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   renderVals() {
