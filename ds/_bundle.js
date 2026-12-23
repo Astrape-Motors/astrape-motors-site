@@ -3085,7 +3085,7 @@ function Shot({
   const fit = maxH ? { maxHeight: maxH, objectFit: "contain", background: "#eef2f5" } : {};
   const g = glow === true || glow === "true";
   const p = priority === true || priority === "true";
-  return /* @__PURE__ */ React.createElement("figure", { "data-shot": "", style: { margin: 0, minWidth: 0, ...style } }, /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("figure", { "data-shot": "", style: { margin: 0, minWidth: 0, ...shParse(style) || {} } }, /* @__PURE__ */ React.createElement(
     "button",
     {
       type: "button",
@@ -3198,7 +3198,7 @@ function FeatureExplorer({ base = "", items = [], label = "What E4 covers" }) {
     },
     /* @__PURE__ */ React.createElement("span", { style: { display: "block", fontFamily: SH_MONO, fontSize: 11, letterSpacing: ".14em", color: i === on ? "var(--accent)" : "var(--text-mono-muted)" } }, `A${i + 1}`),
     /* @__PURE__ */ React.createElement("span", { style: { display: "block", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 17, marginTop: 4, color: i === on ? "var(--text-primary)" : "var(--text-secondary)" } }, x.title)
-  ))), /* @__PURE__ */ React.createElement("div", { style: { minWidth: 0 } }, list.map((x, i) => /* @__PURE__ */ React.createElement("div", { key: i, role: "tabpanel", hidden: i !== on, "aria-label": x.title }, /* @__PURE__ */ React.createElement("p", { style: { margin: "0 0 20px", fontSize: 17, lineHeight: 1.6, color: "var(--text-secondary)", maxWidth: 720 } }, x.body), /* @__PURE__ */ React.createElement(Shot, { base, ...x.shot, sizes: "(max-width: 860px) 92vw, 760px", maxH: "620px" })))));
+  ))), /* @__PURE__ */ React.createElement("div", { style: { minWidth: 0 } }, list.map((x, i) => /* @__PURE__ */ React.createElement("div", { key: i, role: "tabpanel", hidden: i !== on, "aria-label": x.title }, /* @__PURE__ */ React.createElement("p", { style: { margin: x.href ? "0 0 10px" : "0 0 20px", fontSize: 17, lineHeight: 1.6, color: "var(--text-secondary)", maxWidth: 720 } }, x.body), x.href ? /* @__PURE__ */ React.createElement("p", { style: { margin: "0 0 20px" } }, /* @__PURE__ */ React.createElement("a", { href: x.href, style: { color: "var(--accent)", fontWeight: 600, fontSize: 15, textDecoration: "none" } }, (x.linkLabel || "Read more") + " \u2192")) : null, /* @__PURE__ */ React.createElement(Shot, { base, ...x.shot, sizes: "(max-width: 860px) 92vw, 760px", maxH: "620px" })))));
 }
   ns.Shot = Shot;
   ns.ShotSwitch = ShotSwitch;
