@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R&amp;D &amp; Consulting — Astrapē Motors</title>
-<meta name="description" content="Feasibility, prototyping and the messy early-stage problems — brought to a working, measurable result.">
+<meta name="description" content="Feasibility studies, prototypes and design reviews. See how the Omphalos console concept separates time and pointer controls for a test operator.">
 <link rel="canonical" href="https://astrapemotors.com/rnd/">
 <meta name="theme-color" content="#0A0907">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235BE0FF%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%237FB8FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239B8CFF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M50.8%2020%20L70.4%2020%20L49.2%2046.4%20L63.9%2046.4%20L36.1%2080%20L48.4%2051.2%20L31.2%2051.2%20Z%22%20fill%3D%22%230A0907%22%2F%3E%3C%2Fsvg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Astrapē Motors">
 <meta property="og:title" content="R&amp;D &amp; Consulting — Astrapē Motors">
-<meta property="og:description" content="Feasibility, prototyping and the messy early-stage problems — brought to a working, measurable result.">
+<meta property="og:description" content="Feasibility studies, prototypes and design reviews. See how the Omphalos console concept separates time and pointer controls for a test operator.">
 <meta property="og:url" content="https://astrapemotors.com/rnd/">
 <meta property="og:image" content="https://astrapemotors.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="R&amp;D &amp; Consulting — Astrapē Motors">
-<meta name="twitter:description" content="Feasibility, prototyping and the messy early-stage problems — brought to a working, measurable result.">
+<meta name="twitter:description" content="Feasibility studies, prototypes and design reviews. See how the Omphalos console concept separates time and pointer controls for a test operator.">
 <meta name="twitter:image" content="https://astrapemotors.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,14 +27,42 @@
   @media (max-width: 900px) { #svcWhat { grid-template-columns: 1fr !important; gap: 36px !important; } #svcArtifacts { grid-template-columns: 1fr 1fr !important; } }
   @media (max-width: 560px) { #svcDeliver { grid-template-columns: 1fr !important; } #svcArtifacts { grid-template-columns: 1fr !important; } }
 </style>
+<style data-dc-helmet-copy>
+.am-case{padding:clamp(3.5rem,6.5vw,6rem) 8vw;border-top:1px solid var(--line);background:var(--bg)}
+.am-case.alt{background:var(--surface-card)}
+.am-case .case-in{max-width:1180px;margin:0 auto}
+.am-case .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.am-case .pair.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.am-case .flip>div:first-child{order:2}
+.am-case .pair>*{min-width:0}
+.am-case .case-label,.case-paths{font:500 .875rem/1.5 var(--font-mono);letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+.am-case h2,.am-case h3{font:700 clamp(1.875rem,3.6vw,2.9rem)/1.08 var(--font-display);letter-spacing:-.025em;text-wrap:balance;margin:0 0 1.25rem}
+.am-case h3{font-size:clamp(1.35rem,2.5vw,1.8rem);margin-bottom:.75rem}
+.am-case p,.am-case li{max-width:70ch;font:400 1.125rem/1.58 var(--font-body);color:var(--text-secondary);margin:0 0 1rem}
+.am-case p:last-child{margin-bottom:0}
+.am-case strong,.am-case b{font-weight:600;color:var(--text-primary)}
+.am-case a,.case-paths a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.am-case a:hover,.case-paths a:hover{color:var(--text-primary)}
+.am-case a:focus-visible,.case-paths a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.am-case .case-links,.case-paths{display:flex;gap:.9rem 1.75rem;flex-wrap:wrap;margin:1.6rem 0 0}
+.am-case .case-links a,.case-paths a{font:600 1rem/1.5 var(--font-body);letter-spacing:0;text-transform:none}
+.am-case code{font:500 .94rem/1.5 var(--font-mono);overflow-wrap:anywhere;color:var(--text-primary)}
+.am-case .case-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2.5rem}
+.am-case .case-notes>div{padding-top:1.1rem;border-top:2px solid var(--accent)}
+.am-case .case-notes p{font-size:1.025rem}
+.am-case figcaption,.am-case figcaption span{line-height:1.5}.am-case [data-shot] figcaption span{font-size:.9rem!important;color:var(--text-secondary)!important}.am-case [data-shot] figcaption span:nth-child(2){font-weight:600;color:var(--text-primary)!important}.am-case [data-shot-full*="upright-cut"]{background:#07090c!important}
+.am-case [role="tablist"]{max-width:100%;flex-wrap:wrap}
+.am-case [role="tab"]{white-space:normal}
+@media(max-width:860px){.am-case .pair,.am-case .pair.flip,.am-case .case-notes{grid-template-columns:minmax(0,1fr)}.am-case .flip>div:first-child{order:0}.am-case p{font-size:1.0625rem}.am-case [role="tab"]{padding:9px 11px!important}}
+</style>
 </head>
 <body>
-<div id="dc-prerender"><div class="sc-host" data-sc-name="Root"><div style="width: 100%; overflow-x: hidden; background: rgb(10, 9, 7); color: rgb(231, 234, 240); font-family: &quot;IBM Plex Sans&quot;, system-ui, sans-serif;">
+<div id="dc-prerender"><div class="sc-host" data-sc-name="index"><div style="width: 100%; overflow-x: hidden; background: rgb(10, 9, 7); color: rgb(231, 234, 240); font-family: &quot;IBM Plex Sans&quot;, system-ui, sans-serif;">
 
-  
+
   <div class="sc-host-x" style="display: contents;"><nav style="position: sticky; top: 0px; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 8vw; background: rgba(10, 9, 7, 0.72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);"><a href="/" aria-label="Astrapē Motors — home" style="display: inline-flex; text-decoration: none;"><span style="display: inline-flex; align-items: center; gap: 13px;"><span aria-hidden="true" style="display: inline-block; width: 17px; height: 25px; background: var(--accent, #5BE0FF); clip-path: polygon(52% 0px, 100% 0px, 48% 44%, 84% 44%, 16% 100%, 46% 52%, 4% 52%); box-shadow: 0 0 var(--glow, 10px) color-mix(in srgb, var(--accent, #5BE0FF) 55%, transparent); animation: auto ease 0s 1 normal none running none;"></span> <span style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: 15px; letter-spacing: var(--ls-wordmark, 0.2em); color: var(--text-primary, #E7EAF0); white-space: nowrap; text-transform: uppercase;">Astrap<span style="color: var(--accent, #5BE0FF); text-shadow: 0 0 5px color-mix(in srgb, var(--accent, #5BE0FF) 22%, transparent);">ē</span> <span style="opacity: 0.45; font-weight: 500;">Motors</span></span></span></a> <div style="display: flex; align-items: center; gap: 32px; font-size: 14px; color: var(--text-tertiary);"><a href="/capabilities/" style="color: inherit; text-decoration: none; transition: color 120ms linear; white-space: nowrap;">← All capabilities</a> <a href="/engagements/" style="color: var(--text-primary); text-decoration: none; transition: color 120ms linear; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap;"><span style="width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; display: inline-block; background: var(--brand-blue, #5BE0FF); box-shadow: 0 0 9px var(--brand-blue, #5BE0FF);"></span>Engagements</a> <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-family: var(--font-body, 'IBM Plex Sans', sans-serif); font-weight: 600; font-size: 14px; line-height: 1; padding: 10px 20px; border-radius: var(--r-pill, 40px); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: filter .18s var(--ease, ease), background .18s var(--ease, ease); white-space: nowrap; background: var(--accent, #5BE0FF); color: var(--accent-ink, #06222B); box-shadow: 0 0 var(--glow, 10px) color-mix(in srgb, var(--accent, #5BE0FF) 40%, transparent);">Contact</a></div></nav></div>
 
-  
+
   <section style="position: relative; overflow: hidden; padding: 104px 8vw 80px;">
     <div class="am-glow" style="position: absolute; top: -200px; right: -140px; width: 680px; height: 680px; background: radial-gradient(circle, color-mix(in srgb, rgb(199, 154, 214) 13%, transparent 87%), transparent 62%); pointer-events: none;"></div>
     <div style="position: relative; max-width: 1180px; margin: 0px auto;">
@@ -43,12 +71,12 @@
         <span style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12.5px; letter-spacing: 0.28em; color: rgb(199, 154, 214);">/04 — R&amp;D &amp; CONSULTING</span>
         <span style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12.5px; letter-spacing: 0.2em; color: rgb(93, 100, 112);">· A SYSTEMS ENGINEERING SPECIALTY</span>
       </div>
-      <h1 style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: clamp(46px, 9.5vw, 104px); line-height: 0.95; letter-spacing: -0.035em; margin: 0px 0px 28px; background: linear-gradient(100deg, rgb(218, 152, 234) 8%, rgb(133, 151, 255) 92%) text; color: transparent;">R&amp;D &amp; Consulting.</h1>
+      <h1 style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: clamp(46px, 9.5vw, 104px); line-height: 0.95; letter-spacing: -0.035em; margin: 0px 0px 28px; background: linear-gradient(100deg, rgb(218, 152, 234) 8%, rgb(133, 151, 255) 92%) padding-box text; color: transparent;">R&amp;D &amp; Consulting.</h1>
       <p style="font-size: 20px; line-height: 1.6; color: rgb(167, 174, 184); max-width: 620px; margin: 0px;">Where the loop <strong style="color: rgb(231, 234, 240); font-weight: 600;">starts</strong>: feasibility, prototyping and the messy early-stage problems — brought to a working, measurable result instead of a slide deck.</p>
     </div>
   </section>
 
-  
+
   <section style="padding: 80px 8vw; border-top: 1px solid rgba(255, 255, 255, 0.07);">
     <div id="svcWhat" style="max-width: 1180px; margin: 0px auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px;">
       <div>
@@ -64,11 +92,11 @@
     </div>
   </section>
 
-  
-  <section style="padding: 80px 8vw; border-top: 1px solid rgba(255, 255, 255, 0.07);">
+
+  <section class="am-case" id="operator"><div class="case-in"><div class="pair"><div><div class="case-label">Design study · Test equipment</div><h2>Can an operator keep watching the trace?</h2><p>In our console study, the operator adjusts the time window with the left hand and follows a signal with the right. Different shapes help the operator locate a control by touch while watching the display.</p><p>The working name is <strong>Omphalos</strong>. The next step is to check reach, control spacing and visibility with physical parts. A rendering alone cannot answer those questions.</p><p><strong>Concept stage.</strong> We have yet to build or bench-test this design.</p><div class="case-links"><a href="/automation/#test-racks">Explore the test racks</a></div></div><div><figure style="margin: 0px;"><a href="/assets/hardware/omphalos-front.jpg" aria-label="View the full Omphalos rendering"><img src="/assets/hardware/omphalos-front.jpg" width="1600" height="1200" alt="Proposed desk console with a trace display, keyboard, left-hand controls and right-hand trackball." loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 10px;"></a><figcaption style="margin-top: 1rem; color: var(--text-secondary); font-size: 1rem;">Omphalos · Concept rendering</figcaption></figure></div></div></div></section><section style="padding: 80px 8vw; border-top: 1px solid rgba(255, 255, 255, 0.07);">
     <div style="max-width: 1180px; margin: 0px auto;">
       <div style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12.5px; letter-spacing: 0.28em; color: rgb(125, 133, 144); margin-bottom: 16px;">DELIVERABLES · WHAT YOU WALK AWAY WITH</div>
-      <h2 style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.05; letter-spacing: -0.02em; margin: 0px 0px 14px; max-width: 560px;">Artifacts, not slides.</h2>
+      <h2 style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.05; letter-spacing: -0.02em; margin: 0px 0px 14px; max-width: 560px;">What you take back to the shop.</h2>
       <p style="font-size: 16px; line-height: 1.6; color: rgb(154, 163, 175); margin: 0px 0px 38px; max-width: 600px;">Even the early, fuzzy work ends in something you can measure — a result and the reasoning behind it, not a maybe.</p>
       <div id="svcArtifacts" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
         <div class="sc-host-x" style="display: contents;"><div style="display: flex; gap: 13px; align-items: flex-start; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--r-card-lg, 6px); background: var(--surface-card, #0C0F14); padding: 18px; min-width: 0px; box-sizing: border-box;"><div style="flex: 0 0 auto; width: 7px; height: 7px; border-radius: 2px; background: var(--disc-rnd); margin-top: 6px;"></div> <div style="min-width: 0px;"><div style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 600; font-size: 15.5px; line-height: 1.25; margin-bottom: 5px; color: var(--text-primary, #E7EAF0);">Feasibility brief</div><div style="font-size: 13px; line-height: 1.5; color: var(--text-tertiary, #9AA3AF);">Go / no-go on cost, risk and physics — in writing.</div></div></div></div>
@@ -81,17 +109,17 @@
     </div>
   </section>
 
-  
+
   <section style="padding: 64px 8vw; background: rgb(13, 11, 8); border-top: 1px solid rgba(255, 255, 255, 0.07); border-bottom: 1px solid rgba(255, 255, 255, 0.07);">
     <div style="max-width: 1180px; margin: 0px auto;"><div class="sc-host-x" style="display: contents;"><div style="display: flex; gap: 40px; flex-wrap: wrap; align-items: stretch;"><div><div style="font-family: var(--font-mono, monospace); font-size: 12px; color: var(--text-mono-muted, #5D6470); letter-spacing: var(--ls-mono-tight, 0.14em); margin-bottom: 6px;">STAGE</div><div style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 600; font-size: 17px; color: var(--text-primary, #E7EAF0);">Scope → prototype</div></div> <div style="width: 1px; background: var(--line-strong, rgba(255,255,255,.1));"></div><div><div style="font-family: var(--font-mono, monospace); font-size: 12px; color: var(--text-mono-muted, #5D6470); letter-spacing: var(--ls-mono-tight, 0.14em); margin-bottom: 6px;">LEADS INTO</div><div style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 600; font-size: 17px; color: var(--text-primary, #E7EAF0);">Electrification · Controls</div></div> <div style="width: 1px; background: var(--line-strong, rgba(255,255,255,.1));"></div><div><div style="font-family: var(--font-mono, monospace); font-size: 12px; color: var(--text-mono-muted, #5D6470); letter-spacing: var(--ls-mono-tight, 0.14em); margin-bottom: 6px;">DOMAINS</div><div style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 600; font-size: 17px; color: var(--text-primary, #E7EAF0);">Land · sea · lab</div></div></div></div></div>
   </section>
 
-  
+
   <div style="border-top: 1px solid rgba(255, 255, 255, 0.07);">
     <div class="sc-host-x" style="display: contents;"><section style="position: relative; overflow: hidden; padding: 88px 8vw;"><div class="am-glow" style="position: absolute; inset: -30% 0px; background: radial-gradient(ellipse 46% 60% at 50% 50%, color-mix(in srgb, var(--brand-violet, #9B8CFF) 8%, transparent), transparent 66%); pointer-events: none;"></div><div style="position: relative; max-width: 900px; margin: 0px auto; text-align: center;"><div style="font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: 0.3em; color: var(--text-eyebrow, #7d8590); margin-bottom: 22px;">ON CONTROL &amp; COMMUNICATION</div><div style="width: 40px; height: 2px; background: var(--grad-brand, linear-gradient(95deg,#5BE0FF,#9B8CFF)); margin: 0px auto 30px;"></div><blockquote style="margin: 0px;"><p style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 600; font-size: clamp(23px, 3.2vw, 34px); line-height: 1.24; letter-spacing: -0.02em; color: var(--text-primary, #E7EAF0); margin: 0px auto 22px; max-width: 820px;">I just wondered <span style="color: rgb(91, 224, 255);">how things were put together</span>.</p><cite style="font-family: var(--font-mono, monospace); font-style: normal; font-size: 12.5px; letter-spacing: 0.18em; color: var(--text-tertiary, #9AA3AF);">— CLAUDE SHANNON</cite></blockquote></div></section></div>
   </div>
 
-  
+
   <div class="sc-host-x" style="display: contents;"><section id="contact" style="position: relative; overflow: hidden; padding: 110px 8vw; text-align: center;"><div class="am-glow" style="position: absolute; inset: -15% 0px; background: radial-gradient(ellipse 60% 62% at 50% 58%, color-mix(in srgb, var(--brand-blue, #5BE0FF) 12%, transparent), transparent 62%); pointer-events: none;"></div><div style="position: relative; max-width: 760px; margin: 0px auto;"><div style="display: flex; justify-content: center; margin-bottom: 28px;"><span aria-hidden="true" style="display: inline-block; width: 22px; height: 32px; background: var(--accent, #5BE0FF); clip-path: polygon(52% 0px, 100% 0px, 48% 44%, 84% 44%, 16% 100%, 46% 52%, 4% 52%); box-shadow: 0 0 30px color-mix(in srgb, var(--accent, #5BE0FF) 55%, transparent); animation: amFloat var(--dur-float, 5s) ease-in-out infinite;"></span></div><h2 style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; margin: 0px 0px 22px; color: var(--text-primary, #E7EAF0); font-size: clamp(32px, 6vw, 52px); line-height: 1; letter-spacing: -0.03em;">Early-stage and unsure?</h2><p style="font-size: 18px; line-height: 1.6; color: var(--text-secondary, #A7AEB8); margin: 0px 0px 36px;">Send the idea and the constraint. We'll tell you straight whether it's worth building — and whether we can help.</p><div style="display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap;"><a href="mailto:projects@astrapemotors.com" style="display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-family: var(--font-body, 'IBM Plex Sans', sans-serif); font-weight: 600; font-size: 16px; line-height: 1; padding: 16px 32px; border-radius: var(--r-pill, 40px); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: filter .18s var(--ease, ease), background .18s var(--ease, ease); white-space: nowrap; background: var(--accent, #5BE0FF); color: var(--accent-ink, #06222B); box-shadow: 0 0 var(--glow, 10px) color-mix(in srgb, var(--accent, #5BE0FF) 40%, transparent);">Start a project</a> <a href="mailto:projects@astrapemotors.com" style="font-family: var(--font-mono, monospace); color: var(--text-primary, #E7EAF0); font-size: 15px; padding: 16px 8px; text-decoration: none;">projects@astrapemotors.com</a></div></div></section></div>
 
   <div class="sc-host-x" style="display: contents;"><footer style="padding: 54px 8vw; border-top: 1px solid var(--line); background: var(--bg-footer);"><div style="max-width: 1180px; margin: 0px auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap;"><div><a href="/" aria-label="Astrapē Motors — home" style="display: inline-flex; text-decoration: none;"><span style="display: inline-flex; align-items: center; gap: 13px;"><span aria-hidden="true" style="display: inline-block; width: 16px; height: 23px; background: var(--accent, #5BE0FF); clip-path: polygon(52% 0px, 100% 0px, 48% 44%, 84% 44%, 16% 100%, 46% 52%, 4% 52%); box-shadow: none; animation: auto ease 0s 1 normal none running none;"></span> <span style="font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: 14px; letter-spacing: var(--ls-wordmark, 0.2em); color: var(--text-primary, #E7EAF0); white-space: nowrap; text-transform: uppercase;">Astrap<span style="color: var(--accent, #5BE0FF); text-shadow: none;">ē</span> <span style="opacity: 0.45; font-weight: 500;">Motors</span></span></span></a><p style="font-family: var(--font-mono); font-size: 12px; color: var(--text-mono-muted); line-height: 1.7; margin: 14px 0px 0px;">Systems engineering · making things move<br>Electric motors &amp; software · land, sea &amp; lab</p><div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--text-tertiary);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--brand-blue, #5BE0FF); display: inline-block; flex: 0 0 auto;"></span>Athens, Ohio · Southeast Ohio &amp; Appalachia</div></div> <div style="display: flex; gap: 56px; flex-wrap: wrap;"><div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-mono-muted); letter-spacing: 0.16em; margin-bottom: 4px;">EXPLORE</span> <a href="/capabilities/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Capabilities</a> <a href="/#sectors" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Sectors</a> <a href="/#process" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Process</a> <a href="/engagements/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Engagements</a> <a href="/about/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">About</a></div> <div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-mono-muted); letter-spacing: 0.16em; margin-bottom: 4px;">EURYBIA</span> <a href="https://eurybia.astrapemotors.com/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">The Eurybia family</a> <a href="https://designer.astrapemotors.com/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Designer</a> <a href="https://e4.astrapemotors.com/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">E4 workbench</a></div> <div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-mono-muted); letter-spacing: 0.16em; margin-bottom: 4px;">CONTACT</span> <a href="mailto:hello@astrapemotors.com" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">hello@astrapemotors.com</a> <a href="mailto:projects@astrapemotors.com" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">projects@astrapemotors.com</a> <a href="/bench/" style="color: var(--text-tertiary); text-decoration: none; font-size: 14px;">Join the bench</a></div></div></div><div style="max-width: 1180px; margin: 40px auto 0px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;"><span style="text-transform: uppercase;">© 2026 Astrapē Motors</span> <span>Athens, Ohio</span> <span>astrapemotors.com</span></div></footer></div></div></div></div><!--/dc-prerender-->
@@ -104,6 +132,34 @@
   #svcWhat, #svcDeliver, #svcArtifacts { min-width: 0; }
   @media (max-width: 900px) { #svcWhat { grid-template-columns: 1fr !important; gap: 36px !important; } #svcArtifacts { grid-template-columns: 1fr 1fr !important; } }
   @media (max-width: 560px) { #svcDeliver { grid-template-columns: 1fr !important; } #svcArtifacts { grid-template-columns: 1fr !important; } }
+</style>
+<style>
+.am-case{padding:clamp(3.5rem,6.5vw,6rem) 8vw;border-top:1px solid var(--line);background:var(--bg)}
+.am-case.alt{background:var(--surface-card)}
+.am-case .case-in{max-width:1180px;margin:0 auto}
+.am-case .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.am-case .pair.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.am-case .flip>div:first-child{order:2}
+.am-case .pair>*{min-width:0}
+.am-case .case-label,.case-paths{font:500 .875rem/1.5 var(--font-mono);letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+.am-case h2,.am-case h3{font:700 clamp(1.875rem,3.6vw,2.9rem)/1.08 var(--font-display);letter-spacing:-.025em;text-wrap:balance;margin:0 0 1.25rem}
+.am-case h3{font-size:clamp(1.35rem,2.5vw,1.8rem);margin-bottom:.75rem}
+.am-case p,.am-case li{max-width:70ch;font:400 1.125rem/1.58 var(--font-body);color:var(--text-secondary);margin:0 0 1rem}
+.am-case p:last-child{margin-bottom:0}
+.am-case strong,.am-case b{font-weight:600;color:var(--text-primary)}
+.am-case a,.case-paths a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.am-case a:hover,.case-paths a:hover{color:var(--text-primary)}
+.am-case a:focus-visible,.case-paths a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.am-case .case-links,.case-paths{display:flex;gap:.9rem 1.75rem;flex-wrap:wrap;margin:1.6rem 0 0}
+.am-case .case-links a,.case-paths a{font:600 1rem/1.5 var(--font-body);letter-spacing:0;text-transform:none}
+.am-case code{font:500 .94rem/1.5 var(--font-mono);overflow-wrap:anywhere;color:var(--text-primary)}
+.am-case .case-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2.5rem}
+.am-case .case-notes>div{padding-top:1.1rem;border-top:2px solid var(--accent)}
+.am-case .case-notes p{font-size:1.025rem}
+.am-case figcaption,.am-case figcaption span{line-height:1.5}.am-case [data-shot] figcaption span{font-size:.9rem!important;color:var(--text-secondary)!important}.am-case [data-shot] figcaption span:nth-child(2){font-weight:600;color:var(--text-primary)!important}.am-case [data-shot-full*="upright-cut"]{background:#07090c!important}
+.am-case [role="tablist"]{max-width:100%;flex-wrap:wrap}
+.am-case [role="tab"]{white-space:normal}
+@media(max-width:860px){.am-case .pair,.am-case .pair.flip,.am-case .case-notes{grid-template-columns:minmax(0,1fr)}.am-case .flip>div:first-child{order:0}.am-case p{font-size:1.0625rem}.am-case [role="tab"]{padding:9px 11px!important}}
 </style>
 </helmet>
 
@@ -143,10 +199,12 @@
   </section>
 
   <!-- DELIVERABLES · ARTIFACTS -->
-  <section style="padding:80px 8vw;border-top:1px solid rgba(255,255,255,.07);">
+  <section class="am-case" id="operator"><div class="case-in"><div class="pair"><div><div class="case-label">Design study · Test equipment</div><h2>Can an operator keep watching the trace?</h2><p>In our console study, the operator adjusts the time window with the left hand and follows a signal with the right. Different shapes help the operator locate a control by touch while watching the display.</p><p>The working name is <strong>Omphalos</strong>. The next step is to check reach, control spacing and visibility with physical parts. A rendering alone cannot answer those questions.</p><p><strong>Concept stage.</strong> We have yet to build or bench-test this design.</p><div class="case-links"><a href="/automation/#test-racks">Explore the test racks</a></div></div><div><figure style="margin:0"><a href="/assets/hardware/omphalos-front.jpg" aria-label="View the full Omphalos rendering"><img src="/assets/hardware/omphalos-front.jpg" width="1600" height="1200" alt="Proposed desk console with a trace display, keyboard, left-hand controls and right-hand trackball." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:10px"></a><figcaption style="margin-top:1rem;color:var(--text-secondary);font-size:1rem">Omphalos · Concept rendering</figcaption></figure></div></div></div></section>
+
+<section style="padding:80px 8vw;border-top:1px solid rgba(255,255,255,.07);">
     <div style="max-width:1180px;margin:0 auto;">
       <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.28em;color:#7d8590;margin-bottom:16px;">DELIVERABLES · WHAT YOU WALK AWAY WITH</div>
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.05;letter-spacing:-0.02em;margin:0 0 14px;max-width:560px;">Artifacts, not slides.</h2>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.05;letter-spacing:-0.02em;margin:0 0 14px;max-width:560px;">What you take back to the shop.</h2>
       <p style="font-size:16px;line-height:1.6;color:#9AA3AF;margin:0 0 38px;max-width:600px;">Even the early, fuzzy work ends in something you can measure — a result and the reasoning behind it, not a maybe.</p>
       <div id="svcArtifacts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
         <x-import component-from-global-scope="AstrapMotorsDesignSystem_547f1f.DeliverableItem" accent="var(--disc-rnd)" title="Feasibility brief" body="Go / no-go on cost, risk and physics — in writing." hint-size="100%,96px"></x-import>

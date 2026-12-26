@@ -1,8 +1,6 @@
 # Astrapē Motors — deployable site (`/site/`)
 
-The **compiled marketing site**. Push the contents of this folder to the repo and GitHub
-serves it at the domain root (`astrapemotors.com`) — pushing is the deploy. No FTP, no build
-server.
+The compiled marketing site for `astrapemotors.com` runs on Cloudflare Pages project `astrape-motors-git` from `main`. See the release notes below before rebuilding.
 
 ## Architecture — lean + clean URLs
 Pages are **lean**: each is just its own markup (8–40 KB) that links the **shared** design
@@ -97,3 +95,9 @@ The E4 pages show real interface captures from `assets/e4/` in the design system
 bolt-over-hero-gradient mark — regenerate `og-image.png` from `assets/og-card.html`. The
 `og:image` / `og:url` / canonical URLs are absolute to `astrapemotors.com`; on a staging
 domain, swap the host or previews won't resolve.
+
+## December 26, 2026 release
+
+The December release adds the Omphalos operator console at `/rnd/#operator` and the Eris and Pandora test rack concepts at `/automation/#test-racks`. Preserve their concept labels. The marine, government and home pages connect the work to Eurybia.
+
+The December 26 design system export predates parts of this release. Merge the current `#dc-src` templates and assets into the source project before regenerating the site. Check the rendered `#dc-prerender` copies with scripts disabled, then verify the live controls, sitemap and `llms.txt`.
